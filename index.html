@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten Seconds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F2F7FB;      /* page: pale blue-white */
+    --sheet: #FFFFFF;      /* raised surfaces */
+    --ink: #0A2540;        /* deep navy, for text and dark surfaces */
+    --night: #0A2540;      /* the top of the home page */
+    --on-night: #FFFFFF;   /* text on the navy */
+    --graphite: #4D6378;   /* secondary text */
+    --grid: #D3E1EC;       /* hairlines */
+    --mist: #B9D2E8;       /* secondary text on navy */
+    --needle: #E5412D;     /* coral red: anything that hit the bed, and the main action */
+    --settled: #0A856B;    /* green-teal: nothing landed */
+    --violet: #1565D8;     /* bright blue: the calm end of the shaking scale, and accents */
+    --amber: #FFD23F;      /* sunny yellow: highlight blocks */
+    --on-amber: #0A2540;   /* text on highlight blocks */
+    --pop: #FFD23F;        /* the one bright accent */
+    --display: "Bricolage Grotesque", "Arial Narrow", Arial, sans-serif;
+    --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { font-size: 17px; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); line-height: 1.5; font-variant-numeric: tabular-nums; }
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 0 28px; }
+  button, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+
+  /* ---------- top ---------- */
+  .top { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 26px 0 0; }
+  h1 { margin: 0; font-family: var(--display); font-size: 1.55rem; line-height: 1; font-weight: 750; font-variation-settings: "wdth" 84; letter-spacing: -.01em; }
+  h1 a { color: inherit; text-decoration: none; }
+  .topnav { display: flex; gap: 16px; align-items: center; }
+  .roomname { color: var(--graphite); font-size: .92rem; }
+  .btn { display: inline-block; background: var(--ink); color: var(--sheet); text-decoration: none; font-weight: 650; padding: 10px 22px; border-radius: 999px; border: 1.5px solid var(--ink); cursor: pointer; }
+  .btn.ghost { background: var(--sheet); color: var(--ink); }
+  .btn.small { padding: 5px 14px; font-size: .86rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .alert { margin: 14px 0 0; padding: 10px 14px; border-left: 4px solid var(--needle); background: var(--sheet); border-radius: 0 8px 8px 0; max-width: 60ch; }
+
+  /* ---------- screen 1: the landing page ---------- */
+  html { overflow-x: clip; scroll-behavior: smooth; }
+  .navlink { border: 0; background: none; padding: 6px 2px; font-weight: 550; font-size: .95rem; color: var(--graphite); }
+  .navlink:hover { color: var(--ink); }
+  .hero { margin-top: 40px; }
+  .mega { margin: 0; font-family: var(--display); font-size: clamp(2.7rem, 7.1vw, 6.1rem); line-height: .94; font-weight: 800; font-variation-settings: "wdth" 76; letter-spacing: -.022em; max-width: 13.5em; text-wrap: balance; }
+  .herorow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); gap: 46px; align-items: end; margin-top: 28px; }
+  .hero .lede { margin: 0; font-size: 1.16rem; line-height: 1.45; max-width: 50ch; }
+  .drop { display: block; margin: 0; padding: 18px 20px; border: 2px dashed var(--ink); border-radius: 16px; background: var(--sheet); cursor: pointer; }
+  .drop strong { display: block; text-align: center; background: var(--needle); color: #fff; border-radius: 999px; padding: 14px 26px; font-weight: 700; font-size: 1.1rem; transition: background .15s; }
+  .drop:hover strong { background: var(--ink); }
+  .drop span { display: block; margin-top: 10px; color: var(--graphite); font-size: .88rem; text-align: center; }
+  .drop.over { border-style: solid; border-color: var(--settled); background: #E4EFED; }
+  .drop.busy { opacity: .55; pointer-events: none; }
+  .drop:focus-within { outline: 3px solid var(--ink); outline-offset: 3px; }
+  a.drop { color: inherit; text-decoration: none; }
+  .drop.live { border-style: solid; }
+  .drop.live strong { background: var(--ink); }
+  .drop.off { cursor: default; border-color: var(--grid); color: var(--graphite); font-size: .92rem; }
+  .privacy { font-size: .82rem; color: var(--graphite); margin: 14px 0 0; max-width: 62ch; }
+
+  .demo { margin: 44px 0 0; }
+  .demopair { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; background: var(--ink); border: 1.5px solid var(--ink); border-bottom: 0; border-radius: 16px 16px 0 0; overflow: hidden; cursor: pointer; }
+  .demopair div { position: relative; }
+  .demopair video { border-radius: 0; }
+  .tagl { position: absolute; left: 14px; top: 14px; padding: 5px 13px; border-radius: 999px; background: var(--needle); color: #fff; font-weight: 650; font-size: .88rem; }
+  .tagl.after { background: var(--settled); }
+  .demo .trace { height: 74px; background-color: var(--sheet); border: 1.5px solid var(--ink); border-radius: 0 0 16px 16px; overflow: hidden; }
+  .demo .trace i { transition: left .26s linear; }
+  .demo figcaption { font-size: .9rem; color: var(--graphite); margin-top: 10px; }
+  .demo figcaption strong { color: var(--ink); font-weight: 650; margin-right: 8px; }
+  .demopair video { transition: opacity .22s; }
+  .demopair.swap video, .demopair.swap .outl { opacity: 0; }
+  .outl { position: absolute; left: 14px; bottom: 14px; padding: 7px 16px; border-radius: 999px; background: var(--needle); color: #fff; font-weight: 700; font-size: .98rem; opacity: 0; transform: translateY(10px); transition: opacity .3s, transform .3s; }
+  .outl.safe { background: var(--settled); }
+  .outl.rej { background: var(--graphite); }
+  .demopair.done .outl { opacity: 1; transform: none; }
+  .demobar { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+  .arrow { width: 38px; height: 38px; flex: none; padding: 0; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--sheet); display: grid; place-items: center; }
+  .arrow:hover { background: var(--ink); color: var(--sheet); }
+  .arrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .segs { flex: 1; display: flex; gap: 6px; }
+  .seg { flex: 1; border: 0; background: none; padding: 14px 0; }
+  .seg span { display: block; height: 5px; border-radius: 3px; background: var(--grid); overflow: hidden; }
+  .seg i { display: block; height: 100%; width: 0; background: var(--ink); }
+  .seg.now i { transition: width .26s linear; }
+  .seg:hover span { background: var(--graphite); }
+
+  #viewHome section { padding-top: 96px; }
+  #viewHome section > h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); font-variation-settings: "wdth" 80; font-weight: 750; letter-spacing: -.015em; }
+  #viewHome section > p.sub { font-size: 1.02rem; margin-bottom: 26px; }
+  .statement { margin: 0; font-family: var(--display); font-variation-settings: "wdth" 84; font-weight: 650; font-size: clamp(1.5rem, 2.9vw, 2.35rem); line-height: 1.16; letter-spacing: -.01em; max-width: 26em; text-wrap: balance; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 40px; border-top: 1.5px solid var(--ink); }
+  .facts div { padding: 20px 26px 0 0; }
+  .facts div + div { padding-left: 26px; border-left: 1px solid var(--grid); }
+  .facts b { display: block; font-family: var(--display); font-variation-settings: "wdth" 78; font-weight: 800; font-size: 3.4rem; line-height: 1; }
+  .facts span { display: block; margin-top: 10px; color: var(--graphite); font-size: .92rem; line-height: 1.45; max-width: 34ch; }
+  .facts a, .textlink { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
+  .facts a { display: block; margin-top: 6px; font-size: .84rem; font-weight: 500; color: var(--graphite); }
+
+  .marked.mini { position: static; }
+  .marked.mini img { border-radius: 14px; }
+  .hazards.brief li { padding: 10px 0; cursor: default; border-radius: 0; }
+  .hazards.brief .keep { margin-top: 2px; }
+
+  .band { margin: 96px calc(50% - 50vw) 0; padding: 76px calc(50vw - 50%) 80px !important; background: var(--ink); color: var(--paper); }
+  .band h2 { color: var(--paper); }
+  .limits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 34px; }
+  .limits h3 { margin: 0 0 8px; padding-top: 16px; border-top: 1.5px solid var(--needle); font-size: 1.08rem; font-weight: 650; }
+  .limits p { margin: 0; color: #E4DEFF; font-size: .96rem; max-width: 38ch; }
+
+  .rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+  .room { display: block; color: inherit; text-decoration: none; }
+  .room img { display: block; width: 100%; aspect-ratio: 1248 / 704; object-fit: cover; border-radius: 14px; background: var(--grid); transition: transform .2s; }
+  .room:hover img, .room:focus-visible img { outline: 2.5px solid var(--ink); outline-offset: 3px; }
+  .room strong { display: block; margin-top: 12px; font-weight: 650; font-size: 1.08rem; }
+  .room em { font-style: normal; font-weight: 500; font-size: .78rem; color: var(--graphite); border: 1px solid var(--grid); border-radius: 999px; padding: 0 8px; margin-left: 8px; }
+  .room span { display: block; color: var(--graphite); font-size: .92rem; }
+
+  .btn.big { margin-top: 26px; padding: 16px 38px; font-size: 1.15rem; background: var(--needle); border-color: var(--needle); }
+  .btn.big:hover { background: var(--ink); border-color: var(--ink); }
+
+  /* ---------- screen 2: progress ---------- */
+  .work { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 46px; align-items: start; margin-top: 36px; }
+  .work figure { margin: 0; }
+  .work img { display: block; width: 100%; aspect-ratio: 1248 / 704; object-fit: cover; border-radius: 10px; background: var(--grid); }
+  .work .lede { margin: 14px 0 0; color: var(--graphite); }
+  .steps { list-style: none; margin: 22px 0 0; padding: 0; counter-reset: s; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 0 14px; padding: 13px 0; border-top: 1px solid var(--grid); color: var(--graphite); }
+  .steps li::before { content: counter(s); grid-row: span 3; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--grid); display: grid; place-items: center; font-family: var(--display); font-weight: 750; }
+  .steps li.now { color: var(--ink); }
+  .steps li.now::before { background: var(--ink); border-color: var(--ink); color: var(--sheet); }
+  .steps li.done::before { content: "\2713"; background: var(--settled); border-color: var(--settled); color: #fff; }
+  .steps li > * { grid-column: 2; }
+  .steps strong { font-weight: 650; }
+  .steps span { font-size: .9rem; }
+  .bar { display: block; height: 5px; border-radius: 3px; background: var(--grid); overflow: hidden; margin-top: 8px; }
+  .bar i { display: block; height: 100%; width: var(--p, 0%); background: var(--needle); border-radius: 3px; transition: width .6s; }
+  .bar.any i { width: 30%; animation: slide 1.5s ease-in-out infinite alternate; }
+  @keyframes slide { from { transform: translateX(0); } to { transform: translateX(233%); } }
+  .workact { margin: 20px 0 0; display: flex; gap: 10px; flex-wrap: wrap; }
+
+  /* ---------- screen 3: tabs ---------- */
+  .tabbar { position: sticky; top: 10px; z-index: 5; margin-top: 30px; }
+  .tabs { display: inline-flex; gap: 4px; padding: 5px; background: var(--sheet); border: 1px solid var(--grid); border-radius: 999px; box-shadow: 0 6px 22px rgba(10, 37, 64, .12); }
+  .tabs button { display: inline-flex; align-items: center; gap: 9px; border: 0; background: none; padding: 10px 20px; border-radius: 999px; font-weight: 600; color: var(--graphite); white-space: nowrap; transition: background .18s, color .18s; }
+  .tabs button:hover { color: var(--ink); background: var(--paper); }
+  .tabs button[aria-selected=true] { background: var(--ink); color: var(--sheet); }
+  .tabs svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .tabs b { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--needle); color: #fff; font-size: .78rem; font-weight: 650; display: grid; place-items: center; }
+  .tabs b.clear { background: var(--settled); }
+  .tabs .short { display: none; }
+  .tabs .num { width: 22px; height: 22px; flex: none; border-radius: 50%; border: 1.5px solid currentColor; display: grid; place-items: center; font-style: normal; font-size: .78rem; font-weight: 700; }
+  .tabs button[aria-selected=true] .num { background: var(--sheet); color: var(--ink); border-color: var(--sheet); }
+  .tabs b { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; padding: 0 8px; }
+  .stepof { color: var(--graphite); font-size: .9rem; }
+  .navlink.help { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--grid); }
+  .textbtn { display: block; margin: 12px auto 0; border: 0; background: none; padding: 4px; color: var(--ink); font-weight: 550; font-size: .92rem; text-decoration: underline; text-underline-offset: 3px; }
+  dialog#help, dialog#mine { padding: 0; border: 1.5px solid var(--ink); border-radius: 18px; background: var(--sheet); color: var(--ink); width: min(620px, calc(100vw - 28px)); max-height: calc(100dvh - 40px); }
+  dialog#help::backdrop, dialog#mine::backdrop { background: rgba(10, 37, 64, .6); }
+  .helpbody { position: relative; padding: 30px 32px 28px; }
+  .helpbody .x { position: absolute; right: 20px; top: 22px; }
+  .helpbody h2 { margin: 0 80px 6px 0; font-family: var(--display); font-variation-settings: "wdth" 80; font-weight: 750; font-size: 1.8rem; line-height: 1.05; }
+  .helpbody h3 { margin: 22px 0 2px; font-size: .95rem; font-weight: 650; color: var(--graphite); }
+  .guide { list-style: none; margin: 0; padding: 0; counter-reset: g; }
+  .guide li { counter-increment: g; display: grid; grid-template-columns: 26px 1fr; column-gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--grid); }
+  .guide li::before { content: ""; grid-row: span 2; width: 8px; height: 8px; margin: 8px 0 0 9px; border-radius: 50%; background: var(--ink); }
+  ol.guide li::before { content: counter(g); width: 24px; height: 24px; margin: 1px 0 0; background: var(--ink); color: var(--sheet); display: grid; place-items: center; font-size: .78rem; font-weight: 700; }
+  .guide strong { font-weight: 650; }
+  .guide span { grid-column: 2; color: var(--graphite); font-size: .94rem; line-height: 1.45; }
+  .guidefoot { margin: 16px 0 18px; font-size: .92rem; }
+  .panel { margin-top: 16px; padding: 6px 30px 30px; background: var(--sheet); border: 1px solid var(--grid); border-radius: 20px; }
+  .panel .card, .panel .arrange { background: var(--paper); }
+  .panel .hazards li.on { background: var(--paper); }
+
+  /* ---------- reliability tab ---------- */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 24px; border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--grid); }
+  .stats div { padding: 16px 20px 18px 0; }
+  .stats div + div { padding-left: 20px; border-left: 1px solid var(--grid); }
+  .stats b { display: block; font-family: var(--display); font-variation-settings: "wdth" 82; font-weight: 750; font-size: 2rem; line-height: 1; }
+  .stats span { display: block; margin-top: 6px; color: var(--graphite); font-size: .88rem; line-height: 1.35; max-width: 24ch; }
+  .stats .meter { display: block; height: 5px; margin-top: 10px; border-radius: 3px; background: var(--grid); max-width: 150px; overflow: hidden; }
+  .stats .meter i { display: block; height: 100%; width: var(--p); background: var(--settled); }
+  .minihead { margin: 28px 0 12px; font-size: 1rem; font-weight: 650; }
+  .clips { display: grid; grid-template-columns: 9rem repeat(var(--n, 5), minmax(0, 1fr)); gap: 10px; align-items: center; }
+  .clips .lab { color: var(--graphite); font-size: .9rem; }
+  .clip { position: relative; padding: 0; border: 0; background: none; border-radius: 10px; overflow: hidden; display: block; }
+  .clip img { display: block; width: 100%; aspect-ratio: 1248 / 704; object-fit: cover; background: var(--grid); }
+  .clip.rej img { filter: grayscale(1) opacity(.55); }
+  .clip .chip { position: absolute; left: 6px; bottom: 6px; padding: 2px 9px; border-radius: 999px; font-size: .74rem; font-weight: 650; color: #fff; background: var(--graphite); }
+  .clip.fire .chip { background: var(--needle); }
+  .clip.safe .chip { background: var(--settled); }
+  .clip .letter { position: absolute; top: 6px; left: 6px; width: 22px; height: 22px; border-radius: 50%; background: rgba(10, 37, 64, .82); color: #fff; font-size: .74rem; font-weight: 700; display: grid; place-items: center; }
+  .clip.on { outline: 2.5px solid var(--ink); outline-offset: 2px; }
+  .fold { margin-top: 0; font-size: 1rem; border-bottom: 1px solid var(--grid); }
+  .stats + .fold, .clips + .fold { margin-top: 30px; border-top: 1px solid var(--grid); }
+  .fold > summary { list-style: none; display: flex; align-items: baseline; gap: 14px; padding: 18px 0; font-family: var(--display); font-variation-settings: "wdth" 86; font-weight: 700; font-size: 1.2rem; }
+  .fold > summary::-webkit-details-marker { display: none; }
+  .fold > summary::before { content: ""; flex: none; width: 9px; height: 9px; border-right: 2.2px solid var(--ink); border-bottom: 2.2px solid var(--ink); transform: rotate(-45deg); transition: transform .18s; margin-right: 2px; align-self: center; }
+  .fold[open] > summary::before { transform: rotate(45deg); }
+  .fold > summary small { font-family: var(--body); font-weight: 400; font-size: .88rem; color: var(--graphite); }
+  .foldbody { padding: 0 0 24px; }
+  .foldbody p.sub { margin: 0 0 18px; color: var(--graphite); max-width: 76ch; font-size: .95rem; }
+  .intro { margin: 22px 0 0; color: var(--graphite); max-width: 80ch; }
+  .plan { margin-top: 22px; }
+  .next { margin: 36px 0 0; display: flex; justify-content: space-between; align-items: center; gap: 12px 16px; flex-wrap: wrap; }
+  .next > :only-child, .next > .stepof:first-child + .btn { margin-left: auto; }
+  .progress { display: flex; align-items: center; gap: 14px; margin: 0 0 6px; padding: 0 12px; font-weight: 650; }
+  .progress .bar { flex: 1; margin: 0; }
+  .progress .bar i { background: var(--settled); }
+  .tick { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-weight: 600; font-size: .9rem; cursor: pointer; }
+  .tick input { width: 20px; height: 20px; margin: 0; accent-color: var(--settled); }
+  .hazards li.ticked::before { content: "\2713"; background: var(--settled); }
+  .hazards li.ticked strong { color: var(--graphite); }
+  .pin.ticked circle { fill: var(--settled); }
+  .alldone { margin: 16px 12px 0; padding: 14px 16px; border: 1.5px solid var(--settled); border-radius: 10px; background: var(--sheet); }
+  .alldone a { color: var(--settled); font-weight: 650; }
+  code { font-family: ui-monospace, Menlo, monospace; font-size: .9em; background: var(--paper); padding: 1px 6px; border-radius: 4px; }
+  .runpick { display: flex; gap: 10px; align-items: center; color: var(--graphite); font-size: .9rem; }
+  select { max-width: 24rem; padding: 7px 10px; border: 1.5px solid var(--ink); border-radius: 8px; background: var(--sheet); }
+
+  .lead { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 40px; align-items: end; margin-top: 26px; }
+  .aside { font-size: .92rem; color: var(--graphite); }
+  .aside p { margin: 0; }
+  .finding { margin: 0; font-family: var(--display); font-size: clamp(1.9rem, 3.6vw, 3.05rem); line-height: 1.04; font-weight: 700; font-variation-settings: "wdth" 80; letter-spacing: -.015em; max-width: 21em; text-wrap: balance; }
+  .finding b { font-weight: 800; white-space: nowrap; }
+  .finding b.fire { color: var(--needle); }
+  .finding b.safe { color: var(--settled); }
+  .finding small { display: block; margin-top: 14px; font-family: var(--body); font-size: .95rem; line-height: 1.45; font-weight: 400; letter-spacing: 0; color: var(--graphite); max-width: 62ch; }
+  .lede { max-width: 66ch; }
+
+  /* ---------- the four-step overview ---------- */
+  .story { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; counter-reset: step; }
+  .story li { counter-increment: step; position: relative; }
+  .story img { display: block; width: 100%; aspect-ratio: 1248 / 704; object-fit: cover; border-radius: 10px; background: var(--grid); }
+  .story li::before { content: counter(step); position: absolute; top: 8px; left: 8px; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--sheet);
+    display: grid; place-items: center; font-family: var(--display); font-weight: 750; font-size: 1rem; }
+  .story li + li::after { content: ""; position: absolute; top: calc((100% - 3.4em) / 2); left: -11px; border: 6px solid transparent; border-left-color: var(--ink); }
+  .story strong { display: block; margin-top: 8px; font-weight: 650; line-height: 1.25; }
+  .story span { display: block; color: var(--graphite); font-size: .88rem; line-height: 1.4; }
+  .jump { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+  .jump a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: .92rem; padding: 8px 16px; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--sheet); }
+  .jump a:hover { background: var(--ink); color: var(--sheet); }
+  .sectionhead { padding-top: 52px; }
+  .sectionhead h2 { margin: 0 0 6px; font-family: var(--display); font-size: 1.7rem; line-height: 1.1; font-weight: 700; font-variation-settings: "wdth" 84; letter-spacing: -.01em; }
+  .sectionhead p.sub { margin: 0; color: var(--graphite); max-width: 76ch; }
+  .sectionhead.trust { margin-top: 56px; border-top: 1.5px solid var(--ink); padding-top: 30px; }
+  .sectionhead.trust + section { padding-top: 30px; }
+  .sectionhead.trust ~ section > h2 { font-size: 1.25rem; }
+
+  /* ---------- the marked-up photo ---------- */
+  .plan { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 30px; align-items: start; }
+  .marked { margin: 0; position: sticky; top: 16px; }
+  .marked .photo { position: relative; }
+  .marked img { display: block; width: 100%; border-radius: 10px; }
+  .marked svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .marked figcaption { font-size: .8rem; color: var(--graphite); margin-top: 6px; }
+  .pin circle { fill: var(--needle); stroke: #fff; stroke-width: 3; }
+  .pin text { fill: #fff; font: 750 24px var(--display); text-anchor: middle; dominant-baseline: central; }
+  .pin.on circle { fill: var(--ink); }
+  .route { fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; opacity: .9; }
+  .route.top { stroke: var(--settled); stroke-width: 3.5; stroke-dasharray: 10 8; opacity: 1; }
+  .dest { fill: var(--settled); stroke: #fff; stroke-width: 3; }
+
+  /* ---------- the two clips ---------- */
+  .stage, .verdicts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .stage { margin-top: 26px; position: relative; }
+  .stage video { cursor: pointer; }
+  .bigplay { position: absolute; left: 50%; top: calc(50% + 14px); transform: translate(-50%, -50%); background: var(--needle); color: #fff; border: 3px solid #fff; border-radius: 999px;
+    padding: 16px 34px 16px 30px; font-family: var(--display); font-variation-settings: "wdth" 86; font-weight: 750; font-size: 1.3rem; box-shadow: 0 6px 24px rgba(12, 14, 16, .35); }
+  .bigplay::before { content: ""; display: inline-block; margin-right: 12px; border: 9px solid transparent; border-left: 15px solid #fff; border-right: 0; vertical-align: -2px; }
+  .bigplay:hover { background: var(--ink); }
+  .home h3 { margin: 0 0 8px; font-size: 1rem; font-weight: 650; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .home h3 small { font-weight: 400; color: var(--graphite); font-size: .86rem; }
+  video { display: block; width: 100%; aspect-ratio: 1248 / 704; background: #071A2E; border-radius: 10px; }
+  .stamp { padding: 18px 2px 0; font-family: var(--display); font-variation-settings: "wdth" 86; font-weight: 750; font-size: 1.22rem; line-height: 1.15; }
+  .stamp small { display: block; margin-top: 6px; font-family: var(--body); font-weight: 400; color: var(--graphite); font-size: .88rem; line-height: 1.45; max-width: 60ch; }
+  .stamp.fire { color: var(--needle); }
+  .stamp.safe { color: var(--settled); }
+  .stamp.void { color: var(--graphite); }
+
+  /* ---------- the drum: seismograph, scrubber, scoreboard ---------- */
+  .drum { margin-top: 14px; background: var(--sheet); border: 1.5px solid var(--ink); border-radius: 12px; overflow: hidden; }
+  .trace { position: relative; height: 104px; --secs: 10;
+    background-image: linear-gradient(90deg, var(--grid) 1px, transparent 1px), linear-gradient(var(--grid) 1px, transparent 1px);
+    background-size: calc(100% / var(--secs)) 100%, 100% 13px; }
+  .trace svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .trace polyline { fill: none; stroke: var(--ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+  .trace .draw { position: absolute; inset: 0; animation: draw 1.5s cubic-bezier(.3,.1,.3,1) both; }
+  @keyframes draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  .trace i { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; background: var(--needle); pointer-events: none; }
+  .trace i::before { content: ""; position: absolute; top: -1px; left: -5px; border: 6px solid transparent; border-top-color: var(--needle); }
+  .trace input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+  .trace:focus-within { outline: 3px solid var(--ink); outline-offset: -3px; }
+  .phases { display: grid; border-top: 1.5px solid var(--ink); font-size: .82rem; color: var(--graphite); }
+  .phases span { padding: 5px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .phases span + span { border-left: 1px solid var(--grid); }
+  .phases span.strong { color: var(--ink); font-weight: 650; }
+  .controls { display: grid; grid-template-columns: auto 1fr auto; gap: 28px; align-items: center; padding: 14px 18px; border-top: 1px solid var(--grid); }
+  .transport { display: flex; gap: 16px; align-items: center; }
+  .play { background: var(--ink); color: var(--sheet); border: 0; border-radius: 999px; padding: 10px 22px; font-weight: 650; min-width: 7.4em; }
+  .clock { font-family: var(--display); font-size: 1.5rem; font-weight: 700; font-variation-settings: "wdth" 84; min-width: 4.2em; }
+
+  .board { display: grid; grid-template-columns: auto repeat(var(--n, 5), 34px); gap: 6px 6px; align-items: center; font-size: .84rem; }
+  .board .lab { color: var(--graphite); padding-right: 10px; text-align: right; }
+  .board button { height: 26px; border: 1.5px solid transparent; border-radius: 6px; background: none; font-weight: 650; color: var(--graphite); }
+  .board button[aria-pressed=true] { border-color: var(--ink); color: var(--ink); background: var(--paper); }
+  .cell { height: 22px; border-radius: 5px; cursor: pointer; }
+  .cell.fire { background: var(--needle); }
+  .cell.safe { background: var(--settled); }
+  .cell.rej { background: repeating-linear-gradient(135deg, #9FB1C2 0 2px, transparent 2px 6px); box-shadow: inset 0 0 0 1.5px #9FB1C2; }
+  .cell.wait, .cell.none { box-shadow: inset 0 0 0 1.5px var(--grid); }
+  .cell.on { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .key { display: flex; flex-direction: column; gap: 5px; justify-self: end; font-size: .82rem; color: var(--graphite); }
+  .key span { display: inline-flex; align-items: center; gap: 6px; }
+  .key .cell { width: 14px; height: 14px; border-radius: 3px; cursor: default; }
+  .note { color: var(--graphite); font-size: .9rem; margin: 14px 0 0; max-width: 78ch; }
+
+  /* ---------- sections ---------- */
+  section { padding: 56px 0 0; }
+  section > h2 { margin: 0 0 6px; font-family: var(--display); font-size: 1.7rem; line-height: 1.1; font-weight: 700; font-variation-settings: "wdth" 84; letter-spacing: -.01em; }
+  section > p.sub { margin: 0 0 20px; color: var(--graphite); max-width: 72ch; }
+
+  .hazards { list-style: none; margin: 0; padding: 0; counter-reset: h; }
+  .hazards li { counter-increment: h; display: grid; grid-template-columns: 34px 1fr; gap: 4px 14px; padding: 14px 12px; border-bottom: 1px solid var(--grid); border-radius: 10px; align-items: start; cursor: default; }
+  .hazards li.on { background: var(--sheet); box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .hazards li::before { content: counter(h); width: 30px; height: 30px; border-radius: 50%; background: var(--needle); color: #fff; display: grid; place-items: center; font-family: var(--display); font-weight: 750; font-size: 1rem; }
+  .hazards li.on::before { background: var(--ink); }
+  .hazards .keep { display: flex; gap: 8px; align-items: baseline; margin-top: 6px; }
+  .hazards .keep b { flex: none; color: var(--settled); font-weight: 650; font-size: .84rem; }
+  .hazards .tag { display: inline-block; margin-left: 8px; font-size: .78rem; font-weight: 500; color: var(--graphite); border: 1px solid var(--grid); border-radius: 999px; padding: 0 8px; white-space: nowrap; }
+  .hazards strong { display: block; font-weight: 650; }
+  .hazards .where { display: block; }
+  .hazards .why { margin-top: 4px; }
+  .arrange { background: var(--sheet); border: 1.5px solid var(--settled); border-radius: 12px; padding: 16px 20px; margin: 18px 0 0; }
+  .arrange h3 { margin: 0 0 10px; font-family: var(--display); font-variation-settings: "wdth" 86; font-size: 1.15rem; font-weight: 700; color: var(--settled); }
+  .arrange ul { margin: 0; padding-left: 1.2em; }
+  .arrange li { margin: 6px 0; max-width: 74ch; }
+  .arrange li::marker { color: var(--settled); }
+  .hazards .where, .hazards .why { color: var(--graphite); font-size: .9rem; }
+  .hazards .effort { font-size: .88rem; text-align: right; color: var(--graphite); }
+
+  .evidence { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .fixrow { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; align-items: start; }
+  .card { background: var(--sheet); border: 1px solid var(--grid); border-radius: 12px; padding: 18px 20px; }
+  .card h4 { margin: 0 0 12px; font-size: 1rem; font-weight: 650; }
+  dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 4px 18px; font-size: .9rem; }
+  dt { color: var(--graphite); }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  .checks { list-style: none; padding: 0; margin: 14px 0 0; font-size: .92rem; }
+  .checks li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid var(--grid); }
+  .checks .pass { color: var(--settled); font-weight: 650; }
+  .checks .fail { color: var(--needle); font-weight: 650; }
+  .checks .wait { color: var(--graphite); }
+  .film { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; margin-top: 14px; }
+  .film figure { margin: 0; }
+  .film img { width: 100%; display: block; border-radius: 3px; }
+  .film figcaption { font-size: .72rem; color: var(--graphite); }
+  details { margin-top: 12px; font-size: .9rem; }
+  summary { cursor: pointer; font-weight: 600; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--paper); border-radius: 8px; padding: 12px; margin: 8px 0 0; font: inherit; font-size: .8rem; max-height: 260px; overflow: auto; }
+  .prompt { background: var(--sheet); border: 1px solid var(--grid); border-left: 4px solid var(--ink); border-radius: 0 10px 10px 0; padding: 14px 18px; margin: 0 0 18px; max-width: 86ch; }
+
+  .broke { border-top: 1.5px solid var(--ink); list-style: none; margin: 0; padding: 0; }
+  .broke li { display: grid; grid-template-columns: 8rem 9rem 1fr; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--grid); font-size: .9rem; }
+  .broke .kind { font-weight: 650; }
+  .broke li span:nth-child(2) { color: var(--graphite); }
+  .empty { color: var(--graphite); padding: 14px 0; border-top: 1.5px solid var(--ink); }
+  footer { margin: 60px 0 44px; padding-top: 16px; border-top: 1px solid var(--grid); color: var(--graphite); font-size: .86rem; max-width: 84ch; }
+
+  @media (max-width: 860px) {
+    .wrap { padding: 0 18px; }
+    .stage, .verdicts, .evidence, .fixrow, .lead, .plan { grid-template-columns: 1fr; }
+    .work, .herorow, .limits { grid-template-columns: 1fr; }
+    .work { gap: 24px; margin-top: 24px; }
+    .hero { margin-top: 26px; }
+    .herorow { gap: 22px; }
+    .navlink { display: none; }
+    .navlink.help { display: inline-block; font-size: .9rem; }
+    .topnav { gap: 12px; }
+    .tabs button { gap: 5px; }
+    .next { justify-content: center; }
+    .next .stepof { order: -1; flex-basis: 100%; text-align: center; }
+    .next .btn { flex: 1 1 auto; text-align: center; }
+    .helpbody { padding: 24px 20px 22px; }
+    .demopair { grid-template-columns: 1fr; }
+    .demo .trace { height: 56px; }
+    .tagl { left: 10px; top: 10px; font-size: .8rem; }
+    .outl { left: 10px; bottom: 10px; font-size: .86rem; padding: 5px 13px; }
+    .demobar { gap: 8px; }
+    #viewHome section { padding-top: 64px; }
+    .facts { grid-template-columns: 1fr; }
+    .facts div, .facts div + div { padding: 18px 0; border-left: 0; }
+    .facts div + div { border-top: 1px solid var(--grid); }
+    .facts b { font-size: 2.8rem; }
+    .band { margin-top: 64px; padding-top: 52px !important; padding-bottom: 56px !important; }
+    .limits { gap: 26px; }
+    .rooms { grid-template-columns: 1fr; }
+    .tabs { display: flex; }
+    .tabs button { flex: 1; justify-content: center; padding: 10px 8px; font-size: .9rem; gap: 6px; }
+    .tabs .long { display: none; }
+    .tabs .short { display: inline; }
+    .panel { padding: 2px 14px 20px; border-radius: 16px; }
+    .stats { grid-template-columns: 1fr; }
+    .stats div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--grid); }
+    .clips { grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 6px; }
+    .clips .lab { grid-column: 1 / -1; margin-top: 6px; }
+    .clip .chip { left: 0; right: 0; bottom: 0; border-radius: 0; padding: 0; height: 6px; font-size: 0; }
+    .fold > summary { flex-wrap: wrap; gap: 4px 14px; }
+    .fold > summary small { flex-basis: 100%; padding-left: 25px; }
+    .roomname { display: none; }
+    .story { grid-template-columns: 1fr 1fr; }
+    .story li + li::after { display: none; }
+    .marked { position: static; }
+    .lead { gap: 16px; }
+    .stamp::before { content: attr(data-side); display: block; margin-bottom: 4px; font-family: var(--body); font-size: .84rem; font-weight: 400; color: var(--graphite); }
+    .controls { grid-template-columns: 1fr; gap: 14px; }
+    .key { justify-self: start; flex-direction: row; flex-wrap: wrap; gap: 6px 14px; }
+    .board { grid-template-columns: auto repeat(var(--n, 5), minmax(26px, 34px)); }
+    .trace { height: 78px; }
+    .phases { font-size: .74rem; }
+    .phases span { padding: 5px 6px; }
+    .film { grid-template-columns: repeat(4, 1fr); }
+    .broke li { grid-template-columns: 1fr; gap: 2px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .trace .draw, .bar.any i { animation: none; } }
+  @media print {
+    body { background: #fff; }
+    dialog, .topnav, .tabbar, #panelWatch, #panelTrust, .next, .lead .aside, footer, .tick, #print, .alldone { display: none !important; }
+    #panelMove { display: block !important; border: 0; padding: 0; }
+    .marked { position: static; }
+  }
+</style>
+<style>
+  /* ===== colour and motion ===== */
+  .btn { transition: transform .15s, box-shadow .15s, background .15s, color .15s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 5px 0 rgba(10, 37, 64, .2); }
+  .btn:active { transform: none; box-shadow: none; }
+
+  /* home: header and hero sit on indigo */
+  .is-home .top { margin: 0 calc(50% - 50vw); padding: 26px calc(50vw - 50%) 0; background: var(--night); color: var(--on-night); }
+  .is-home .navlink { color: var(--mist); }
+  .is-home .navlink:hover, .is-home .navlink.help { color: var(--on-night); }
+  .is-home .navlink.help { text-decoration-color: color-mix(in srgb, var(--on-night) 45%, transparent); }
+  .is-home .top .btn.small { background: var(--amber); border-color: var(--amber); color: var(--on-amber); }
+  .is-home .top :focus-visible, .hero :focus-visible { outline-color: var(--amber); }
+  .hero { position: relative; margin: 0 calc(50% - 50vw); padding: 40px calc(50vw - 50%) 60px; background: var(--night); color: var(--on-night); overflow: clip; }
+  .mega, .hero .lede, .demo, .cta > :not(.rings) { position: relative; z-index: 1; }
+  .mega { transform-origin: 20% 60%; animation: jolt .9s .6s cubic-bezier(.36, .07, .19, .97) 1 both; }
+  @keyframes jolt {
+    0%, 100% { transform: none; }
+    10% { transform: translate(-7px, 2px) rotate(-.6deg); } 20% { transform: translate(8px, -3px) rotate(.5deg); }
+    30% { transform: translate(-8px, 1px) rotate(-.4deg); } 40% { transform: translate(6px, 3px) rotate(.5deg); }
+    50% { transform: translate(-5px, -2px) rotate(-.3deg); } 60% { transform: translate(4px, 1px) rotate(.2deg); }
+    70% { transform: translate(-3px, 0); } 80% { transform: translate(2px, 1px); } 90% { transform: translate(-1px, 0); }
+  }
+  .hero .lede { color: var(--mist); }
+  .cta { position: relative; }
+  .rings { position: absolute; left: 50%; top: 46px; width: 0; height: 0; z-index: 0; pointer-events: none; }
+  .rings i { position: absolute; left: -90px; top: -90px; width: 180px; height: 180px; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--on-night) 60%, transparent); opacity: 0; animation: ripple 6s linear infinite; }
+  .rings i:nth-child(2) { animation-delay: 1.5s; } .rings i:nth-child(3) { animation-delay: 3s; } .rings i:nth-child(4) { animation-delay: 4.5s; }
+  @keyframes ripple { 0% { transform: scale(.7); opacity: 0; } 12% { opacity: .45; } 100% { transform: scale(7); opacity: 0; } }
+  .hero .drop { color: var(--ink); border-color: var(--amber); }
+  .hero .drop.over { background: #E9FBF7; border-color: var(--settled); }
+  .hero .drop.off { background: transparent; color: var(--mist); border-color: color-mix(in srgb, var(--on-night) 30%, transparent); }
+  .hero .alert { color: var(--ink); }
+  .hero .textbtn { color: var(--on-night); }
+  .drop strong, .btn.big { position: relative; overflow: hidden; }
+  .drop strong::after, .btn.big::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .4) 50%, transparent 65%); transform: translateX(-120%); animation: shine 3.6s ease-in-out infinite; }
+  @keyframes shine { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+  .hero .demopair { background: var(--night); border-color: color-mix(in srgb, var(--on-night) 35%, transparent); }
+  .hero .trace { border-color: color-mix(in srgb, var(--on-night) 35%, transparent); }
+  .hero figcaption { color: var(--mist); }
+  .hero figcaption strong, .hero .textlink { color: var(--on-night); }
+  .hero .arrow, .hero #heroToggle { background: transparent; border-color: color-mix(in srgb, var(--on-night) 55%, transparent); color: var(--on-night); }
+  .hero .arrow:hover, .hero #heroToggle:hover { background: var(--on-night); color: var(--night); box-shadow: none; }
+  .hero .seg span { background: color-mix(in srgb, var(--on-night) 22%, transparent); }
+  .hero .seg:hover span { background: color-mix(in srgb, var(--on-night) 40%, transparent); }
+  .hero .seg i { background: var(--on-night); }
+
+  /* the moving strip of things that fall */
+  .marquee { margin: 0 calc(50% - 50vw); padding: 13px 0; background: var(--amber); color: var(--on-amber); overflow: hidden; }
+  .belt { display: flex; width: max-content; animation: belt 42s linear infinite; }
+  .marquee:hover .belt { animation-play-state: paused; }
+  .belt span { display: inline-flex; align-items: center; gap: 22px; padding-right: 22px; white-space: nowrap; font-family: var(--display); font-variation-settings: "wdth" 80; font-weight: 750; font-size: 1.22rem; }
+  .belt svg { width: 34px; height: 14px; fill: none; stroke: var(--needle); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  @keyframes belt { to { transform: translateX(-50%); } }
+
+  /* sections */
+  .facts div:nth-child(1) b { color: var(--needle); }
+  .facts div:nth-child(2) b { color: var(--violet); }
+  .facts div:nth-child(3) b { color: var(--settled); }
+  .story li::before { background: var(--amber); color: var(--on-amber); }
+  .story li + li::after { border-left-color: var(--violet); }
+  .story li { transition: opacity .5s, transform .5s; }
+  .story li:nth-child(2) { transition-delay: .14s; } .story li:nth-child(3) { transition-delay: .28s; } .story li:nth-child(4) { transition-delay: .42s; }
+  .story.pre li { opacity: 0; transform: translateY(18px); }
+  .band { background: var(--violet); }
+  .limits h3 { border-top-color: var(--pop); }
+  .limits p { color: color-mix(in srgb, #fff 86%, var(--violet)); }
+  .room img { border: 1.5px solid var(--ink); transition: transform .22s, box-shadow .22s; }
+  .room:hover img, .room:focus-visible img { outline: 0; transform: translate(-4px, -4px); box-shadow: 8px 8px 0 var(--amber); }
+  .room:nth-child(even):hover img, .room:nth-child(even):focus-visible img { box-shadow: 8px 8px 0 var(--violet); }
+  .room em { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .btn.big { background: var(--on-amber); border-color: var(--on-amber); color: var(--amber); }
+  .btn.big:hover { background: var(--needle); border-color: var(--needle); color: #fff; }
+  .is-home footer { margin-top: 28px; border-top: 0; }
+
+  /* result screens */
+  .plain h3 { margin: 34px 0 8px; font-family: var(--display); font-variation-settings: "wdth" 84; font-weight: 750; font-size: 1.3rem; line-height: 1.15; }
+  .plain h3.say { margin-top: 4px; font-size: clamp(1.4rem, 2.4vw, 1.9rem); max-width: 34em; text-wrap: balance; }
+  .plain p { margin: 0; max-width: 70ch; }
+  .plain .small { margin-top: 10px; color: var(--graphite); font-size: .9rem; }
+  .magrows { display: grid; gap: 10px; margin-top: 22px; }
+  .magrow { display: grid; grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 1fr); gap: 0; border: 1.5px solid var(--grid); border-radius: 14px; background: var(--sheet); overflow: hidden; }
+  .magrow > strong { padding: 14px 16px; background: var(--paper); font-family: var(--display); font-variation-settings: "wdth" 84; font-weight: 750; font-size: 1.1rem; line-height: 1.15; }
+  .magrow > strong small { display: block; margin-top: 4px; font-family: var(--body); font-weight: 500; font-size: .8rem; color: var(--graphite); }
+  .magrow p { padding: 14px 16px; border-left: 4px solid var(--grid); max-width: none; }
+  .magrow p small { display: block; margin-bottom: 3px; font-size: .76rem; font-weight: 650; color: var(--graphite); }
+  .magrow p.fire { border-left-color: var(--needle); } .magrow p.fire small { color: var(--needle); }
+  .magrow p.safe { border-left-color: var(--settled); } .magrow p.safe small { color: var(--settled); }
+  .res .fell { display: block; margin: 1px 0 0 15px; color: var(--graphite); font-size: .8rem; font-weight: 500; }
+  .plain .small.first { margin: 0 0 12px; }
+  .grid { border: 1.5px solid var(--grid); border-radius: 14px; background: var(--sheet); overflow: hidden; }
+  .grow { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: 10px; align-items: center; padding: 10px 16px; border-top: 1px solid var(--grid); }
+  .grow:first-child { border-top: 0; }
+  .grow.head { background: var(--paper); font-size: .8rem; font-weight: 650; color: var(--graphite); }
+  .grow strong { font-weight: 600; font-size: .95rem; line-height: 1.3; }
+  .grow strong small { display: block; font-weight: 400; font-size: .8rem; color: var(--graphite); }
+  .grow .pair { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: .84rem; }
+  .grow .pair i { font-style: normal; color: var(--graphite); }
+  .st { padding: 2px 9px; border-radius: 999px; font-weight: 650; background: var(--paper); color: var(--graphite); white-space: nowrap; }
+  .st.fell { background: var(--needle); color: #fff; }
+  .st.stayed { background: color-mix(in srgb, var(--settled) 14%, white); color: var(--settled); }
+  .st.moved { background: color-mix(in srgb, var(--amber) 45%, white); color: var(--ink); }
+  .todo { margin: 0; padding-left: 1.3em; max-width: 70ch; }
+  .todo li { margin: 6px 0; padding-left: 4px; }
+  .todo li::marker { font-weight: 700; color: var(--needle); }
+  .fold.tech { margin-top: 36px; border-top: 1px solid var(--grid); }
+  .fold.tech > .foldbody > .intro { margin-top: 0; }
+  .leftover { margin: 12px 0 0; padding: 10px 14px; border-left: 4px solid var(--amber); background: var(--paper); border-radius: 0 8px 8px 0; color: var(--ink); max-width: none; }
+  .leftover[hidden] { display: none; }
+  .hero .privacy { color: var(--mist); margin: 12px 0 0; max-width: 46ch; }
+  .runs[hidden] { display: none; }
+  .controls { grid-template-columns: auto 1fr; }
+  .hint { color: var(--graphite); font-size: .9rem; }
+  .runs { margin: 4px 0 22px; }
+  .run .lvl { display: block; margin-top: -6px; color: var(--graphite); font-size: .82rem; }
+  .runs h3, .nowhead { margin: 0; font-family: var(--display); font-variation-settings: "wdth" 84; font-weight: 750; font-size: 1.3rem; line-height: 1.1; }
+  .runs p { margin: 4px 0 0; color: var(--graphite); font-size: .95rem; max-width: 70ch; }
+  .runlist { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+  .run { display: flex; flex-direction: column; gap: 9px; padding: 12px 14px 13px; text-align: left; background: var(--sheet); border: 1.5px solid var(--grid); border-radius: 14px; transition: transform .15s, border-color .15s, box-shadow .15s; }
+  .run:hover { border-color: var(--ink); transform: translateY(-2px); }
+  .run[aria-pressed=true] { border-color: var(--ink); background: var(--paper); box-shadow: 4px 4px 0 var(--pop); }
+  .runname { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-family: var(--display); font-variation-settings: "wdth" 84; font-weight: 750; font-size: 1.1rem; }
+  .runname em { display: none; font-family: var(--body); font-style: normal; font-weight: 650; font-size: .72rem; padding: 2px 9px; border-radius: 999px; background: var(--ink); color: #fff; }
+  .run[aria-pressed=true] .runname em { display: inline-block; }
+  .res { display: block; line-height: 1.25; }
+  .res small { display: block; color: var(--graphite); font-size: .76rem; }
+  .res > span { display: flex; align-items: center; gap: 7px; font-weight: 650; font-size: .92rem; }
+  .res i { width: 11px; height: 11px; flex: none; border-radius: 50%; background: var(--graphite); }
+  .res.fire > span { color: var(--needle); } .res.fire i { background: var(--needle); }
+  .res.safe > span { color: var(--settled); } .res.safe i { background: var(--settled); }
+  .res.rej > span, .res.wait > span, .res.none > span { color: var(--graphite); font-weight: 550; }
+  .res.rej i, .res.wait i, .res.none i { background: none; box-shadow: inset 0 0 0 1.5px var(--graphite); }
+  .runnote { font-size: .86rem !important; margin-top: 10px !important; }
+  .nowhead { margin-top: 30px; }
+  .stamp::before { content: none !important; }
+  .stamp { padding-top: 12px; }
+  .stamp .side { display: block; margin-bottom: 4px; font-family: var(--body); font-weight: 600; font-size: .8rem; color: var(--graphite); }
+  .tabs button[aria-selected=true] .num { background: var(--pop); border-color: var(--pop); color: var(--ink); }
+  .trace polyline { stroke: url(#quakeGrad); stroke-width: 1.8; }
+  .trace i { background: var(--ink); }
+  .trace i::before { border-top-color: var(--ink); }
+  .bigplay { animation: pulse 2s ease-out infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--needle) 55%, transparent); } 100% { box-shadow: 0 0 0 24px transparent; } }
+  .progress .bar i { background: linear-gradient(90deg, var(--violet), var(--settled)); transition: width .4s; }
+  .hazards li.ticked::before { animation: pop .35s; }
+  @keyframes pop { 50% { transform: scale(1.35); } }
+  .steps li.now::before { background: var(--violet); border-color: var(--violet); }
+  ol.guide li::before { background: var(--amber); color: var(--on-amber); }
+
+  @media (max-width: 860px) {
+    .hero { padding-top: 26px; padding-bottom: 44px; }
+    .belt span { font-size: 1.05rem; }
+    .controls { grid-template-columns: 1fr; }
+    .runlist { grid-template-columns: 1fr; gap: 8px; }
+    .magrow { grid-template-columns: 1fr; }
+    .grow { grid-template-columns: 1fr; gap: 6px; } .grow.head { display: none; }
+    .grow .pair::before { content: attr(data-l); min-width: 4.2rem; font-weight: 650; color: var(--graphite); }
+    .magrow p { border-left: 0; border-top: 4px solid var(--grid); }
+    .magrow p.fire { border-top-color: var(--needle); } .magrow p.safe { border-top-color: var(--settled); }
+    .run { display: grid; grid-template-columns: 5.4em 1fr 1fr; align-items: center; gap: 10px; padding: 10px 12px; }
+    .runname { flex-direction: column; align-items: flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mega, .rings i, .belt, .drop strong::after, .btn.big::after, .bigplay, .hazards li.ticked::before { animation: none !important; }
+    .rings, .drop strong::after, .btn.big::after { display: none; }
+    .story.pre li { opacity: 1; transform: none; }
+  }
+  @media print { .marquee { display: none; } }
+
+  /* ===== navigation: one bar on every page ===== */
+  .top, .is-home .top { position: sticky; top: 0; z-index: 20; align-items: center; margin: 0 calc(50% - 50vw); padding: 12px calc(50vw - 50%); background: var(--paper); border-bottom: 1px solid var(--grid); }
+  .is-home .top { background: var(--night); border-bottom-color: color-mix(in srgb, var(--on-night) 16%, transparent); }
+  .topnav { gap: 6px; }
+  .topnav .navlink { padding: 8px 12px; border-radius: 999px; color: var(--ink); font-weight: 600; text-decoration: none; cursor: pointer; }
+  .topnav .navlink:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+  .topnav .navlink[aria-current] { background: var(--ink); color: var(--sheet); }
+  .is-home .topnav .navlink { color: var(--on-night); }
+  .is-home .topnav .navlink:hover { background: color-mix(in srgb, var(--on-night) 14%, transparent); }
+  .is-home .topnav .navlink[aria-current] { background: var(--on-night); color: var(--night); }
+  .topnav .btn.small { margin-left: 8px; padding: 8px 18px; font-size: .95rem; }
+  .topnav .narrow { display: none; }
+  .topnav .count { display: inline-block; min-width: 1.45em; margin-left: 6px; padding: 1px 6px; border-radius: 999px; background: var(--needle); color: #fff; font-style: normal; font-size: .76rem; font-weight: 700; text-align: center; }
+  .topnav .count[hidden] { display: none; }
+  .minesub { margin: 4px 0 0; color: var(--graphite); max-width: 52ch; }
+  .minelist { display: grid; gap: 10px; margin: 20px 0 22px; max-height: min(52vh, 460px); overflow-y: auto; }
+  .minerow { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 14px; align-items: center; padding: 8px; border: 1.5px solid var(--grid); border-radius: 14px; color: inherit; text-decoration: none; }
+  .minerow:hover { border-color: var(--ink); background: var(--paper); }
+  .minerow img { display: block; width: 100%; aspect-ratio: 1248 / 704; object-fit: cover; border-radius: 8px; background: var(--grid); }
+  .minerow strong { display: block; font-weight: 650; }
+  .minerow small { display: block; color: var(--graphite); font-size: .82rem; }
+  .minerow span span { display: block; margin-top: 3px; font-size: .9rem; color: var(--graphite); }
+  .minelist .empty { margin: 0; padding: 18px; border: 1.5px dashed var(--grid); border-radius: 14px; color: var(--graphite); }
+  .tabbar { top: 74px; }
+  section[id], #story { scroll-margin-top: 84px; }
+  .switch { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 22px; font-size: .92rem; }
+  .switch:empty { display: none; }
+  .switch span { color: var(--graphite); margin-right: 4px; }
+  .switch a { padding: 6px 14px; border: 1.5px solid var(--grid); border-radius: 999px; background: var(--sheet); color: var(--ink); text-decoration: none; font-weight: 600; }
+  .switch a:hover { border-color: var(--ink); }
+  .switch a[aria-current] { background: var(--ink); border-color: var(--ink); color: var(--sheet); }
+  .lead { margin-top: 18px; }
+  @media (max-width: 860px) {
+    /* on a phone the same four places sit in a bar under the thumb */
+    .top, .is-home .top { position: static; padding-top: 16px; padding-bottom: 12px; }
+    .topnav, .is-home .topnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; justify-content: space-around; align-items: center; gap: 0;
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom)); background: var(--sheet); border-top: 1px solid var(--grid); box-shadow: 0 -6px 20px rgba(10, 37, 64, .08); }
+    .topnav .navlink, .is-home .topnav .navlink { display: inline-block; padding: 8px 7px; font-size: .84rem; color: var(--ink); }
+    .topnav .count { margin-left: 3px; }
+    .minerow { grid-template-columns: 96px minmax(0, 1fr); }
+    .topnav .navlink[aria-current], .is-home .topnav .navlink[aria-current] { background: var(--ink); color: var(--sheet); }
+    .topnav .btn.small, .is-home .top .btn.small { margin: 0; padding: 8px 12px; font-size: .84rem; background: var(--needle); border-color: var(--needle); color: #fff; }
+    .topnav .wide { display: none; }
+    .topnav .narrow { display: inline; }
+    .topnav > * { white-space: nowrap; }
+    body { padding-bottom: 64px; }
+    .tabbar { top: 10px; }
+  }
+  @media print { .switch { display: none !important; } }
+</style>
+</head>
+<body class="is-home">
+<div class="wrap">
+  <header class="top">
+    <h1><a href="#" id="brand">Ten Seconds</a></h1>
+    <nav class="topnav" aria-label="Main">
+      <a class="navlink" href="#" id="navHome">Home</a>
+      <button class="navlink" id="navRooms"><span class="wide">Example rooms</span><span class="narrow">Examples</span></button>
+      <button class="navlink" id="navMine"><span class="wide">My rooms</span><span class="narrow">Mine</span><i class="count" id="mineCount" hidden></i></button>
+      <button class="navlink" id="helpBtn"><span class="wide">How to use</span><span class="narrow">Help</span></button>
+      <button class="btn small" id="navAdd"><span class="wide">Add a photo</span><span class="narrow">Add photo</span></button>
+    </nav>
+  </header>
+
+  <!-- Screen 1: add a photo, or open an example -->
+  <main id="viewHome">
+    <div class="hero">
+      <h2 class="mega">See what would land on your bed in an earthquake.</h2>
+      <div class="herorow">
+        <p class="lede">Add one photo of your room. Ten Seconds shakes it in a simulated earthquake, tells you what to move and where to keep it, then shakes the rearranged room so you can see the difference.</p>
+        <div class="cta">
+          <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <label class="drop" id="drop" hidden>
+            <input class="sr" type="file" id="file" accept="image/jpeg,image/png,image/webp">
+            <strong>Add a photo of your room</strong>
+            <span>or drag one here. JPEG or PNG. About six minutes.</span>
+          </label>
+          <a class="drop live" id="liveRun" hidden><strong>See progress</strong><span>Your room is being simulated. It takes about six minutes.</span></a>
+          <a class="drop live" id="ready" hidden><strong>Open your result</strong><span>Your room has finished.</span></a>
+          <p class="drop off" id="noUpload" hidden>To use your own photo, start the app on your computer with <code>python serve.py</code>. The examples below work here.</p>
+          <p class="alert" id="dropErr" role="alert" hidden></p>
+          <button class="textbtn" data-scroll="examples">No photo to hand? Open an example room</button>
+          <p class="privacy">Your photo is sent to two AI services: FastPAN2 on Reactor makes the video, and Claude reads the picture. A copy is saved on this computer.</p>
+        </div>
+      </div>
+
+      <figure class="demo" id="demo" aria-roledescription="carousel" aria-label="Example earthquakes">
+        <div class="demopair" id="demoPair">
+          <div><video id="heroB" muted playsinline preload="auto"></video><span class="tagl">The room as it is</span><span class="outl" id="heroOutB"></span></div>
+          <div><video id="heroA" muted playsinline preload="auto"></video><span class="tagl after">After moving things</span><span class="outl" id="heroOutA"></span></div>
+        </div>
+        <div class="trace" id="heroTrace"><div class="draw"><svg id="heroSvg" viewBox="0 0 1200 104" preserveAspectRatio="none" aria-hidden="true"></svg></div><i id="heroNow"></i></div>
+        <div class="demobar">
+          <button class="arrow" id="heroPrev" aria-label="Previous example"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 5.500L8 12l6.500 6.500"/></svg></button>
+          <div class="segs" id="heroSegs"></div>
+          <button class="arrow" id="heroNext" aria-label="Next example"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 5.500L16 12l-6.500 6.500"/></svg></button>
+          <button class="btn ghost small" id="heroToggle">Pause</button>
+        </div>
+        <figcaption><strong id="heroTitle"></strong><span id="heroCap"></span> <a class="textlink" id="heroOpen">Open this room</a></figcaption>
+      </figure>
+    </div>
+
+    <div class="marquee">
+      <p class="sr">Things that fall in an earthquake: bookcases, wall mirrors, televisions, floor lamps, picture frames, wall shelves, suitcases on the wardrobe, speakers, glass jars and hanging plants.</p>
+      <div class="belt" id="belt" aria-hidden="true"></div>
+    </div>
+
+    <section id="examples">
+      <h2 id="roomsHead">Open an example</h2>
+      <p class="sub" id="roomsSub">Two generated rooms that have already been through it.</p>
+      <div class="rooms" id="rooms"></div>
+    </section>
+
+    <section class="why">
+      <p class="statement">In an earthquake, the things most likely to hurt you are the things in the room: a bookcase by the bed, a television on a dresser, a mirror over the pillows.</p>
+      <div class="facts">
+        <div><b data-count="55">55%</b><span>of injuries in the 1994 Northridge earthquake were caused by falling furniture or objects, according to a UCLA study. About 1% were caused by building damage. <a href="https://cusec.org/earthquake-safety-preparedness/before-an-earthquake/1-secure-your-space" target="_blank" rel="noopener">Source: CUSEC, Secure Your Space</a></span></div>
+        <div><b data-count="72">72%</b><span>is the published chance of at least one magnitude 6.7 or larger earthquake in the San Francisco Bay region between 2014 and 2043. <a href="https://www.usgs.gov/faqs/what-probability-earthquake-will-occur-los-angeles-area-san-francisco-bay-area" target="_blank" rel="noopener">Source: U.S. Geological Survey</a></span></div>
+        <div><b>$0</b><span>is what the first fix costs. Moving heavy things to low shelves and away from where you sleep is listed as a no-cost step in earthquake preparedness guidance. <a href="https://cusec.org/earthquake-safety-preparedness/before-an-earthquake/1-secure-your-space" target="_blank" rel="noopener">Source: CUSEC, Secure Your Space</a></span></div>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2>How it works</h2>
+      <p class="sub">One photo in. Four steps, about six minutes.</p>
+      <ol class="story" id="story" aria-label="How it works, in four steps"></ol>
+    </section>
+
+    <section class="band">
+      <h2>A simulation, not a prediction.</h2>
+      <div class="limits">
+        <div><h3>The video comes from an AI model</h3><p>It makes mistakes: things appear from nowhere or change shape. A second model checks every clip, object by object, and the app shows each clip it leaves out and why.</p></div>
+        <div><h3>It can move things, not strap them</h3><p>Straps and wall anchors cannot be seen in a photo. They are in your checklist, but the video only shows things being moved.</p></div>
+        <div><h3>It is not a building inspection</h3><p>It says nothing about walls, foundations or whether a building is safe. That is a job for a structural engineer.</p></div>
+      </div>
+    </section>
+
+
+  </main>
+
+  <!-- Screen 2: progress while a room is simulated -->
+  <main id="viewWork" hidden>
+    <div class="work">
+      <figure><img id="workImg" alt="The photo being simulated"></figure>
+      <div>
+        <h2 class="finding" id="workHead">Simulating your room</h2>
+        <p class="lede" id="workSub">This takes about six minutes. Keep this page open.</p>
+        <ol class="steps" id="steps"></ol>
+        <p class="alert" id="workErr" role="alert" hidden></p>
+        <p class="workact"><a class="btn" href="#" id="workBack" hidden>Try another photo</a> <a class="btn ghost" id="workPartial" hidden>See what finished</a></p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Screen 3: the result, in three tabs -->
+  <main id="viewRoom" hidden>
+    <nav class="switch" id="roomSwitch" aria-label="Rooms"></nav>
+    <div class="lead">
+      <h2 class="finding" id="finding">Loading the simulation…</h2>
+      <div class="aside"><p class="lede" id="lede"></p></div>
+    </div>
+
+    <div class="tabbar">
+      <div class="tabs" role="tablist" aria-label="Your result, in three steps">
+        <button role="tab" id="tab-watch" data-tab="watch" aria-controls="panelWatch">
+          <i class="num">1</i><span class="long">Watch the quake</span><span class="short">Watch</span></button>
+        <button role="tab" id="tab-move" data-tab="move" aria-controls="panelMove">
+          <i class="num">2</i><span class="long">How to arrange</span><span class="short">Arrange</span><b id="moveCount"></b></button>
+        <button role="tab" id="tab-trust" data-tab="trust" aria-controls="panelTrust">
+          <i class="num">3</i><span class="long">What it means</span><span class="short">Meaning</span></button>
+      </div>
+    </div>
+
+    <div class="panel" id="panelWatch" role="tabpanel" aria-labelledby="tab-watch">
+      <p class="intro">Press play. Left is the room as it is. Right is the same room after moving things, in the same earthquake. Straps and wall mounts cannot be seen in a photo, so the video on the right is told which things have been fastened.</p>
+      <div class="runs" id="runs">
+        <h3 id="runsHead">Pick a run to watch</h3>
+        <p id="runsIntro"></p>
+        <div class="runlist" id="seeds" role="group" aria-label="Which run to watch"></div>
+      </div>
+      <div class="stage">
+        <div class="home before">
+          <h3><span id="beforeTitle">The room as it is</span> <small id="beforeMeta"></small></h3>
+          <video id="vBefore" muted playsinline preload="auto"></video>
+        </div>
+        <div class="home after">
+          <h3>After moving things <small id="afterMeta"></small></h3>
+          <video id="vAfter" muted playsinline preload="auto"></video>
+        </div>
+        <button class="bigplay" id="bigPlay">Play the quake</button>
+      </div>
+      <p class="note leftover" id="afterNote" hidden></p>
+      <div class="drum">
+        <div class="trace" id="trace">
+          <div class="draw"><svg id="traceSvg" viewBox="0 0 1200 104" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+          <i id="traceNow"></i>
+          <input type="range" id="scrub" min="0" max="20" step="0.05" value="0" aria-label="Time in the simulation">
+        </div>
+        <div class="phases" id="phases"></div>
+        <div class="controls">
+          <div class="transport">
+            <button class="play" id="play">Play</button>
+            <span class="clock" id="clock">0.0 s</span>
+          </div>
+          <span class="hint">Drag the wavy line above to jump to any moment.</span>
+        </div>
+      </div>
+      <h3 class="nowhead" id="nowHead"></h3>
+      <div class="verdicts">
+        <div class="stamp" id="sBefore"></div>
+        <div class="stamp" id="sAfter"></div>
+      </div>
+      <p class="next"><span class="stepof">Step 1 of 3</span><a class="btn" data-go="move">Next: how to arrange</a></p>
+    </div>
+
+    <div class="panel" id="panelMove" role="tabpanel" aria-labelledby="tab-move" hidden>
+      <p class="intro">Nothing has to leave the room. Each number on the photo is something that could fall: move it to the spot shown, fix it in place, then tick it off. The list is the same for all three magnitudes, because it plans for the strongest one.</p>
+      <div class="plan">
+        <figure class="marked">
+          <div class="photo"><img id="planImg" alt="The room, with each hazard numbered"><svg id="pins" viewBox="0 0 1248 704" aria-hidden="true"></svg></div>
+          <figcaption>Pin positions were placed by an AI model and are approximate.</figcaption>
+          <div class="arrange" id="arrange" hidden>
+            <h3>How to arrange this room</h3>
+            <ul id="arrangeList"></ul>
+          </div>
+        </figure>
+        <div>
+          <div class="progress"><span id="progressText"></span><span class="bar"><i id="progressBar"></i></span><button class="btn ghost small" id="print">Print this list</button></div>
+          <ol class="hazards" id="hazards"></ol>
+          <p class="alldone" id="allDone" hidden>All moved. Take a new photo of the room and run it again to check your work. <a href="#">Add the new photo</a></p>
+        </div>
+      </div>
+      <p class="next"><a class="btn ghost" data-go="watch">Back: watch the quake</a><span class="stepof">Step 2 of 3</span><a class="btn" data-go="trust">Next: what it means</a></p>
+    </div>
+
+    <div class="panel" id="panelTrust" role="tabpanel" aria-labelledby="tab-trust" hidden>
+      <div class="plain" id="plain"></div>
+      <details class="fold tech">
+        <summary><span>Technical details</span><small>how the videos were made and checked</small></summary>
+        <div class="foldbody">
+      <p class="intro">These are AI-generated videos, not measurements. A quake counts as a hit when something heavy from the photo is seen leaving its place and ending on the bed. Videos where the picture itself broke are made again. Anything that was not moved is counted the same on both sides, as it behaved in the video of the room as it is, so a difference between the two sides comes only from what was moved or fastened. Low, medium and high magnitude are the strengths described to the video model, not measured magnitudes.</p>
+      <p class="prompt" id="afterNoteTech" hidden></p>
+      <div class="stats" id="stats"></div>
+
+      <details class="fold" id="evFold">
+        <summary><span>The evidence for <span id="evRun">run A</span></span><small>the quake you picked in step 1: frames and checks</small></summary>
+        <div class="foldbody">
+          <p class="sub" id="howSub"></p>
+          <p class="prompt" id="emberPrompt"></p>
+          <div class="evidence">
+            <div class="card" id="eBefore"></div>
+            <div class="card" id="eAfter"></div>
+          </div>
+        </div>
+      </details>
+      <details class="fold" id="fixSection" hidden>
+        <summary><span>How the room was rearranged</span><small id="fixSum"></small></summary>
+        <div class="foldbody">
+          <p class="sub" id="fixSub"></p>
+          <div class="fixrow">
+            <video id="vFix" muted playsinline controls preload="metadata"></video>
+            <div class="card" id="fixCard"></div>
+          </div>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><span>Where it broke</span><small id="brokeSum"></small></summary>
+        <div class="foldbody">
+          <p class="sub">Every clip we did not count, with the reason, and every step that did not run cleanly. Nothing is removed from this list.</p>
+          <ul class="broke" id="broke"></ul>
+        </div>
+      </details>
+        </div>
+      </details>
+      <p class="next"><a class="btn ghost" data-go="move">Back: how to arrange</a><span class="stepof">Step 3 of 3</span><a class="btn" href="#">Finish: back to home</a></p>
+    </div>
+  </main>
+
+  <dialog id="mine" aria-labelledby="mineTitle">
+    <div class="helpbody">
+      <button class="btn ghost small x" data-close>Close</button>
+      <h2 id="mineTitle">My rooms</h2>
+      <p class="minesub">Every photo you add is saved on this computer with its result. Open one and it shows straight away, with nothing to wait for.</p>
+      <div class="minelist" id="mineList"></div>
+      <button class="btn" id="mineAdd">Add a photo</button>
+    </div>
+  </dialog>
+
+  <dialog id="help" aria-labelledby="helpTitle">
+    <div class="helpbody">
+      <button class="btn ghost small x" data-close>Close</button>
+      <h2 id="helpTitle">How to use Ten Seconds</h2>
+      <h3>Get a result</h3>
+      <ul class="guide">
+        <li><strong>Add a photo</strong><span>On the home page, press the red button and choose a photo of your room. No photo to hand? Scroll down and open an example room.</span></li>
+        <li><strong>Wait about six minutes</strong><span>A progress screen ticks off four steps and opens your result when it is done. If you leave, the home page shows a “See progress” button.</span></li>
+      </ul>
+      <h3>Read your result, in three steps</h3>
+      <ol class="guide">
+        <li><strong>Watch the quake</strong><span>Press play. Left is the room as it is, right is after moving things. Pick low, medium or high magnitude to see a lighter or a stronger quake.</span></li>
+        <li><strong>How to arrange</strong><span>Each number on the photo matches a line in the list. Nothing leaves the room: each thing is moved to a safer spot or fixed in place. Tick Done as you go.</span></li>
+        <li><strong>What it means</strong><span>In plain words: what happened at each magnitude, what rearranging changed, what is still left to do, and how far to trust it.</span></li>
+      </ol>
+      <p class="guidefoot">The bar at the top of every page (at the bottom on a phone) goes to Home, the example rooms, My rooms, this guide, and Add a photo. My rooms keeps every photo you have added, with its result.</p>
+      <button class="btn" data-close>Got it</button>
+    </div>
+  </dialog>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <linearGradient id="quakeGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="0">
+      <stop offset="0" style="stop-color: var(--violet)"/><stop offset=".18" style="stop-color: var(--violet)"/><stop offset=".25" style="stop-color: var(--needle)"/>
+      <stop offset=".78" style="stop-color: var(--needle)"/><stop offset=".9" style="stop-color: var(--violet)"/><stop offset="1" style="stop-color: var(--violet)"/>
+    </linearGradient></defs></svg>
+
+  <footer id="footer"></footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let run = null, seedIndex = 0;
+const vB = $("vBefore"), vA = $("vAfter");
+
+// The seismograph: still for two seconds, strong shaking, then fading over the last fifth.
+function tracePoly(total, quake, k = 1) {
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const pts = [], fade = total * 0.8;
+  for (let x = 0; x <= 1200; x += 3) {
+    const t = x / 1200 * total;
+    const amp = !quake ? 0 : t < 2 ? 0.5 : k * (t < 2.5 ? 76 * (t - 2) : t < fade ? 30 + 9 * Math.sin(t * 1.7) : 38 * Math.max(0, (total - t) / (total - fade)) ** 1.6);
+    pts.push(`${x},${(52 + (rnd() - 0.5) * 2 * amp * (0.45 + rnd() * 0.55)).toFixed(1)}`);
+  }
+  return `<polyline points="${pts.join(" ")}"/>`;
+}
+function drawTrace(total, quake, level) {
+  const fade = total * 0.8, [, words, k] = LEVEL[level] || ["", "strong shaking", 1];
+  $("traceSvg").innerHTML = tracePoly(total, quake, k);
+  $("trace").style.setProperty("--secs", total);
+  const phases = $("phases");
+  phases.hidden = !quake;
+  phases.style.gridTemplateColumns = `2fr ${fade - 2}fr ${total - fade}fr`;
+  phases.innerHTML = `<span>Still</span><span class="strong">${words[0].toUpperCase() + words.slice(1)}, from 2 s to ${fade} s</span><span>Fading</span>`;
+}
+
+const mode = () => "quake";
+const eventPrompt = () => (run.analysis.event_prompts || {})[levelOf(run, seedIndex)] || run.analysis.event_prompt;
+
+const COPY = {
+  quake: {
+    brand: "Ten Seconds",
+    lede: "In an earthquake, much of the harm comes from what falls on you: televisions, shelves, picture glass. This simulates ten seconds of strong shaking in your own room, then again after you make it safer, so you can see what lands where you sleep.",
+    pick: "Room", future: "Run", hit: "Something heavy hit the bed", clear: "Nothing heavy on the bed", before: "The room as it is", hazards: "What to move, and where", same: "the same five quakes",
+    fixSub: "No photo editing. The world model continues the same picture as a time-lapse of someone making the room safer, and the last frame of that clip is where the right-hand simulation starts. A second model compares that frame with the original before it is used. Straps and putty cannot be seen in a photo, so the simulated fix only moves things.",
+    howSub: "Every future shown above can be inspected and repeated. Our instruction, below, describes only the shaking and never says which object should fall or where. FastPAN2 first rewrites it into a detailed caption after looking at the picture, and that is where it decides what the shaking does. The caption is shown in full under each clip, so nothing it decided is hidden.",
+    checks: v => [["The room is seen shaking", v.shaking_visible], ["Things move because of the shaking, once it starts", v.causal_coherence],
+      ["Objects fall and slide believably", v.physical_consistency], ["Objects stay the same objects", v.entity_persistence], ["The camera stays on the scene", v.viewpoint_stable]],
+    fixChecks: ["The changes are visible", "It is still the same room", "The view is clear, nobody in frame"],
+    footer: "This is a preparedness simulation, not a structural or safety assessment.",
+  },
+};
+const copy = () => COPY[mode()];
+const RISKS = ["none", "minor", "serious", "life-threatening"];
+// A short name for the place a person would be, e.g. "the bed", for headlines.
+const zoneName = () => { const z = (run.analysis.protect_zone || "the bed").split(/[,.;(]/)[0].trim(); return z.charAt(0).toLowerCase() + z.slice(1); };
+
+// A numbered pin on each hazard, and a dashed arrow to where it should go.
+function pinMarkup(hz) {
+  const P = q => [q.x / 100 * 1248, q.y / 100 * 704];
+  return hz.map((z, i) => {
+    if (!z.pin) return "";
+    const [x, y] = P(z.pin); let route = "";
+    if (z.move_to) {
+      const [tx, ty] = P(z.move_to), mx = (x + tx) / 2, my = Math.min(y, ty) - 40;
+      const d = `M${x},${y} Q${mx},${my} ${tx},${ty}`;
+      route = `<path class="route" d="${d}"/><path class="route top" d="${d}"/><circle class="dest" cx="${tx}" cy="${ty}" r="9"/>`;
+    }
+    return `<g class="pin" data-i="${i}">${route}<circle cx="${x}" cy="${y}" r="20"/><text x="${x}" y="${y + 1}">${i + 1}</text></g>`;
+  }).join("");
+}
+
+function stampQuake(v) {
+  const zone = zoneName();
+  const ignored = v.ignored_on_zone && v.ignored_on_zone.length ? ` Ignored, because they had no visible source in the photo: ${v.ignored_on_zone.join("; ")}.` : "";
+  const fell = (v.fell && v.fell.length ? ` Also fell: ${v.fell.filter(x => !(v.landed_on_zone || []).includes(x)).join("; ") || "nothing else"}.` : "") + ignored;
+  // Things nobody moved are counted the same on both sides, as they behaved in the first video.
+  const same = (v.carried_over && v.carried_over.length ? ` Not moved, so counted as in the room as it is: ${v.carried_over.join("; ")}.` : "")
+    + (v.set_aside && v.set_aside.length ? ` Not moved, and it did not fall in the room as it is, so not counted: ${v.set_aside.join("; ")}.` : "");
+  if (v.struck_zone) return ["fire", `Hit ${zone}: ${v.injury_risk} injury risk`,
+    (v.landed_on_zone.length ? `Landed there: ${v.landed_on_zone.join("; ")}${v.first_strike_second >= 0 ? `, from ${v.first_strike_second} s` : ""}.` : "") + same + fell];
+  if (same) return ["safe", `Nothing heavy hit ${zone}`, same.trim() + fell];
+  if (v.landed_on_zone && v.landed_on_zone.length) return ["safe", `Nothing heavy hit ${zone}`, `Landed there, but light: ${v.landed_on_zone.join("; ")}.` + fell];
+  return ["safe", `Nothing landed on ${zone}`, (v.fell && v.fell.length ? `Fell elsewhere: ${v.fell.join("; ")}.` : v.notes) + ignored];
+}
+
+function stamp(sim) {
+  const v = sim && sim.verdict;
+  if (!sim) return ["void", "Not simulated yet", ""];
+  if (!v) return ["void", "Not checked yet", "No one has reviewed this clip yet."];
+  if (!v.usable) return ["void", run.levels ? "Could not be judged" : "Not counted", v.uncounted_reason || v.notes];
+  return stampQuake(v);
+}
+
+function evidence(el, title, sim) {
+  if (!sim) { el.innerHTML = `<h4>${title}</h4><p class="empty">Not simulated yet.</p>`; return; }
+  const v = sim.verdict;
+  const check = (label, value) => `<li><span>${label}</span><span class="${v ? (value ? "pass" : "fail") : "wait"}">${v ? (value ? "Pass" : "Fail") : "Waiting"}</span></li>`;
+  let caption = sim.caption || "";
+  try { caption = JSON.stringify(JSON.parse(caption), null, 2); } catch (e) {}
+  el.innerHTML = `
+    <h4>${title}</h4>
+    <dl>
+      <dt>Seed</dt><dd>${sim.seed}</dd>
+      <dt>Length</dt><dd>${sim.seconds} s, generated in ${sim.wall_seconds} s</dd>
+      <dt>Generation</dt><dd>${esc(sim.generation_id)}</dd>
+      <dt>Prompt rewrite</dt><dd>${esc(sim.rewrite_status)}${sim.rewrite_reason ? " (" + esc(sim.rewrite_reason) + ")" : ""}</dd>
+    </dl>
+    <div class="film">${sim.frames.map(f => `<figure><img src="${f.path}" alt="Frame at ${f.t} seconds" loading="lazy"><figcaption>${f.t} s</figcaption></figure>`).join("")}</div>
+    <ul class="checks">
+      ${copy().checks(v || {}).map(([label, value]) => check(label, value)).join("")}
+    </ul>
+    ${v ? `<p class="note">Judge's note: ${esc(v.notes)}</p>` : ""}
+    ${v && v.glitches && v.glitches.length ? `<details><summary>${v.glitches.length} visual errors the judge found in this clip</summary><pre>${esc(v.glitches.map(g => "- " + g).join("\n"))}</pre></details>` : ""}
+    <details><summary>The caption the world model wrote for itself</summary><pre>${esc(caption)}</pre></details>`;
+}
+
+function show() {
+  const b = run.before && run.before[seedIndex], a = run.after && run.after[seedIndex];
+  for (const [video, sim] of [[vB, b], [vA, a]]) {
+    video.pause();
+    if (sim) { video.src = sim.video; video.poster = sim.frames[0].path; } else { video.removeAttribute("src"); video.load(); }
+  }
+  if (run.levels) { drawTrace(run.seconds, true, levelOf(run, seedIndex)); $("emberPrompt").textContent = eventPrompt(); }
+  $("play").textContent = "Play"; $("scrub").value = 0; $("clock").textContent = "0.0 s"; playhead(0);
+  for (const [el, sim] of [[$("sBefore"), b], [$("sAfter"), a]]) {
+    const [cls, head, sub] = stamp(sim);
+    el.className = "stamp " + cls; el.dataset.side = el.id === "sBefore" ? copy().before : "After moving things"; el.innerHTML = `<span class="side">${esc(el.dataset.side)}</span>${esc(head)}<small>${esc(sub)}</small>`;
+  }
+  $("seeds").querySelectorAll("button").forEach(btn => btn.setAttribute("aria-pressed", +btn.dataset.i === seedIndex));
+  $("nowHead").textContent = shownRuns(run).length > 1 ? `${runName(run, seedIndex)}: what happened` : "What happened";
+  $("evRun").textContent = run.levels ? `the ${levelOf(run, seedIndex)} magnitude quake` : `run ${runLabel(run, seedIndex)}`;
+  evidence($("eBefore"), copy().before, b);
+  evidence($("eAfter"), "After moving things", a);
+}
+
+// Step 3, in plain words: what happened at each magnitude, what is left to do, how far to trust it.
+function renderPlain(made, redone) {
+  const el = $("plain"), pl = run.plain, text = s => {      // short wording, used until the written explanation exists
+    const v = s && s.verdict, zone = zoneName(), list = a => a.slice(0, 3).join(", ");
+    if (!s) return "Not simulated."; if (!v) return "Not checked yet.";
+    if (!v.usable) return "The video was not clear enough to tell.";
+    if (v.struck_zone) return `Landed on ${zone}: ${list(v.landed_on_zone || [])}.`;
+    return `Nothing heavy landed on ${zone}.` + (v.fell && v.fell.length ? ` Fell elsewhere: ${list(v.fell)}.` : ""); };
+  const kind = s => !s || !s.verdict ? "wait" : !s.verdict.usable ? "rej" : s.verdict.struck_zone ? "fire" : "safe";
+  const rows = (run.levels || []).map((lv, i) => {
+    const b = (run.before || [])[i], a = (run.after || [])[i], story = pl && (pl.levels || []).find(x => x.level === lv);
+    return `<div class="magrow"><strong>${LEVEL[lv][0]}<small>${LEVEL[lv][1]}</small></strong>
+      <p class="${kind(b)}"><small>The room as it is</small>${esc(story ? story.as_it_is : text(b))}</p>
+      <p class="${kind(a)}"><small>After rearranging</small>${esc(a ? (story ? story.after : text(a)) : "Not simulated.")}</p></div>`; }).join("");
+  const todo = (pl && pl.still_to_do) || [];
+  const left = (run.fix_used && run.fix_used.left_in_place) || [];
+  el.innerHTML = `
+    <h3 class="say">${pl ? esc(pl.summary) : $("finding").innerHTML}</h3>
+    ${rows ? `<div class="magrows">${rows}</div>` : ""}
+    ${thingGrid()}
+    ${pl ? `<h3>${todo.length ? "What is still left to do" : "Nothing more to do"}</h3>
+      ${todo.length ? `<ol class="todo">${todo.map(t => `<li>${esc(t)}</li>`).join("")}</ol>` : `<p>After rearranging, nothing heavy reached the bed in any of the three quakes.</p>`}
+      <p class="small">Everything stays in the room. The full list, with where each thing goes and how to fix it there, is in <a href="#room/${esc(run.name)}/move">step 2</a>.</p>` : ""}
+    <h3>How sure can you be?</h3>
+    <p>${pl ? esc(pl.how_sure) : "These are AI-made videos, so they show what could happen, not what will."}</p>
+    <p class="small">We made ${made} videos of this room${redone ? `, and ${redone} had to be made again because the picture glitched` : ""}.${left.length ? ` The simulated rearranging left this as it was: ${esc(left.join("; "))}.` : ""} Straps, mounts and putty cannot be seen in a photo, so the second video is told which things are fastened. It shows what happens if they hold; it cannot test whether a strap would hold.</p>`;
+}
+// Every video is checked for each thing on the list: did it stay, move, or fall?
+const thingStates = sim => { const v = sim && sim.verdict; return v && v.usable && v.things && v.things.length ? v.things : null; };
+const countState = (sim, st) => { const t = thingStates(sim); return t ? t.filter(x => x.state === st).length : null; };
+const fellCount = sim => { const t = thingStates(sim); return t ? t.filter(x => x.state === "fell" || x.state === "moved").length : null; };
+const fellLine = sim => { const f = countState(sim, "fell"), m = countState(sim, "moved"); if (f === null) return "";
+  return f || m ? [f ? `${f} fell` : "", m ? `${m} shifted` : ""].filter(Boolean).join(", ") : "nothing on the list moved"; };
+function thingGrid() {
+  const hz = run.analysis.hazards || [], levels = run.levels || [];
+  if (!levels.length || !(run.before || []).some(thingStates)) return "";
+  const word = { stayed: "Stayed", moved: "Shifted", fell: "Fell", "cannot tell": "Unclear" };
+  const cell = (sims, i, n) => { const t = thingStates(sims && sims[i]), x = t && t.find(y => y.number === n + 1), s = x ? x.state : "cannot tell";
+    return `<span class="st ${s.replace(" ", "")}">${word[s]}</span>`; };
+  return `<h3>What fell, thing by thing</h3>
+    <p class="small first">Each video is checked for every thing on your list. Left of each arrow is the room as it is; right is after moving and fixing. Shifted means it slid, tilted or shed some of what was on it, but stayed up.</p>
+    <div class="grid" role="table"><div class="grow head" role="row"><span></span>${levels.map(lv => `<span>${LEVEL[lv][0]}</span>`).join("")}</div>
+    ${hz.map((z, n) => `<div class="grow" role="row"><strong>${esc(z.item)}${z.held_by ? `<small>after: ${esc(z.held_by)}</small>` : ""}</strong>
+      ${levels.map((lv, i) => `<span class="pair" data-l="${LEVEL[lv][0].split(" ")[0]}">${cell(run.before, i, n)}<i>→</i>${run.after ? cell(run.after, i, n) : ""}</span>`).join("")}</div>`).join("")}</div>`;
+}
+function findingLevels() {
+  const zone = esc(zoneName()), judged = sims => sims && sims.length && sims.every(s => s && s.verdict);
+  if (!judged(run.before)) return null;
+  const hits = sims => run.levels.filter((lv, i) => sims[i].verdict.usable && sims[i].verdict.struck_zone);
+  const quakes = list => `${list.join(" and ")} magnitude ${list.length > 1 ? "quakes" : "quake"}`;
+  const b = hits(run.before);
+  const first = !b.length ? `As it is, nothing heavy hit ${zone} in <b class="safe">any of the three quakes</b>.`
+    : b.length === run.levels.length ? `As it is, something heavy hit ${zone} in <b class="fire">all three quakes</b>: low, medium and high magnitude.`
+    : `As it is, something heavy hit ${zone} in the <b class="fire">${quakes(b)}</b>.`;
+  if (!judged(run.after)) return first;
+  const a = hits(run.after);
+  const second = !a.length ? (b.length ? `After moving things, <b class="safe">in none of them</b>.` : `After moving things, still nothing.`)
+    : a.length === run.levels.length ? `After moving things, <b class="fire">still in all three</b>.`
+    : `After moving things, <b class="fire">only in the ${quakes(a)}</b>.`;
+  const lost = run.levels.filter((lv, i) => !run.before[i].verdict.usable || !run.after[i].verdict.usable);
+  return `${first} ${second}` + (lost.length ? ` The ${quakes(lost)} could not be judged on one side.` : "");
+}
+function findingQuake() {
+  if (run.levels) { const text = findingLevels(); if (text) return text; }
+  const zone = zoneName();
+  const shown = shownRuns(run), q = t => t.usable === 1 ? "quake" : "quakes";
+  const tally = sims => {
+    if (!sims || !sims.length || sims.some(s => !s.verdict)) return null;
+    const ok = shown.map(i => sims[i]).filter(s => s && s.verdict.usable);
+    return { usable: ok.length, hit: ok.filter(s => s.verdict.struck_zone).length };
+  };
+  const b = tally(run.before), a = tally(run.after);
+  const count = t => !t.usable ? "no quake passed the judge's checks" : t.hit
+    ? `<b class="fire">${t.hit} of ${t.usable}</b>` : `<b class="safe">none of ${t.usable}</b>`;
+  const first = t => !t.usable ? "As it is, no simulated quake passed the judge's checks."
+    : t.hit ? `As it is, something heavy hit ${esc(zone)} in ${count(t)} simulated ${q(t)}.`
+    : `As it is, nothing heavy hit ${esc(zone)} in ${t.usable} simulated ${q(t)}.`;
+  if (b && a) return `${first(b)} After moving things, ${count(a)}.`;
+  if (b) return first(b);
+  const n = (run.before ? run.before.length : 0) + (run.after ? run.after.length : 0);
+  return `${n} quakes simulated for this room. The judge has not scored them yet, so watch them yourself.`;
+}
+
+const finding = findingQuake;
+
+async function load(name) {
+  run = await (await fetch(`results/${name}/run.json?t=${Date.now()}`)).json();
+  seedIndex = shownRuns(run)[0] ?? 0;
+  if (run.levels) {       // open on the strongest quake that the rearranging fixed, else the strongest
+    const v = (sims, i) => sims && sims[i] && sims[i].verdict, idx = run.levels.map((lv, i) => i).reverse();
+    seedIndex = idx.find(i => v(run.before, i) && v(run.before, i).struck_zone && v(run.after, i) && v(run.after, i).usable && !v(run.after, i).struck_zone) ?? idx[0];
+  }
+  const c = copy();
+  document.title = "Ten Seconds: " + (run.title || run.name);
+  const top = (run.levels || []).length - 1, fb = top >= 0 ? fellCount((run.before || [])[top]) : null, fa = top >= 0 && run.after ? fellCount(run.after[top]) : null;
+  const total = (run.analysis.hazards || []).length;
+  $("lede").textContent = (fb !== null ? `In the ${run.levels[top]} magnitude quake, ${fb} of the ${total} things on your list fell or shifted${fa !== null ? `; after moving and fixing them, ${fa} did` : ""}. ` : "")
+    + "Each video is one possible outcome from an AI video model, not a prediction.";
+  drawTrace(run.seconds, mode() === "quake", levelOf(run, seedIndex)); playhead(0);
+  $("beforeTitle").textContent = c.before;
+  roomSwitch();
+  document.querySelectorAll("[data-go]").forEach(a => a.href = `#room/${run.name}/${a.dataset.go}`);
+  $("fixSub").textContent = c.fixSub; $("howSub").textContent = c.howSub;
+  $("afterNoteTech").hidden = !run.analysis.after_note; $("afterNoteTech").textContent = run.analysis.after_note ? "The second video was also told:" + run.analysis.after_note : "";
+  const all = (run.before || []).concat(run.after || []).filter(s => s.verdict);
+  const redone = (run.before || []).concat(run.after || []).reduce((n, s) => n + ((s && s.discarded) || []).length, 0);
+  const thrown = all.filter(s => !s.verdict.usable).length + redone, made = all.length + redone;
+  $("finding").innerHTML = finding();
+  $("beforeMeta").textContent = "";
+  $("afterMeta").textContent = run.after ? "" : (run.fix_attempts || []).length ? "the rearranged room could not be simulated" : "not simulated yet";
+  const left = (run.fix_used && run.fix_used.left_in_place) || [];
+  $("afterNote").hidden = !run.after || !left.length;
+  $("afterNote").textContent = left.length ? `The simulated tidy-up did not finish everything: ${left.join("; ")}. Those can still fall in the video on the right.` : "";
+  $("scrub").max = run.seconds;
+  const state = sim => !sim ? "none" : !sim.verdict ? "wait" : !sim.verdict.usable ? "rej" : stamp(sim)[0];
+  const seeds = $("seeds");
+  const brief = { fire: "Hit the bed", safe: "Bed stayed clear", rej: run.levels ? "Could not be judged" : "Not counted", wait: "Not checked yet", none: "Not made" };
+  const result = (label, sims, i) => { const st = state(sims && sims[i]), fell = fellLine(sims && sims[i]);
+    return `<span class="res ${st}"><small>${label}</small><span><i></i>${brief[st]}</span>${fell ? `<small class="fell">${fell}</small>` : ""}</span>`; };
+  const shown = shownRuns(run);
+  seeds.style.setProperty("--n", Math.max(shown.length, 3));
+  seeds.innerHTML = shown.map(i => `<button class="run" data-i="${i}" title="Seed ${run.seeds[i]}">
+      <span class="runname">${run.levels ? LEVEL[levelOf(run, i)][0] : "Run " + runLabel(run, i)}<em>Watching</em></span>
+      ${run.levels ? `<small class="lvl">${LEVEL[levelOf(run, i)][1]}</small>` : ""}
+      ${result("As it is", run.before, i)}${result("After moving", run.after, i)}</button>`).join("");
+  $("runs").hidden = shown.length < 2;
+  $("runsHead").textContent = run.levels ? "Pick a magnitude" : "Pick a run to watch";
+  $("runsIntro").textContent = run.levels ? "The same room in a low, a medium and a high magnitude earthquake, each shown as it is and after moving things."
+    : `The same earthquake, run ${shown.length} times. Each run comes out a little different.`;
+  // Reliability tab: three plain numbers.
+  const errors = all.reduce((n, s) => n + ((s.verdict.glitches || []).length), 0);
+  const tries = run.fix_attempts || [], failed = tries.filter(t => t.check && !t.check.usable).length;
+  $("stats").innerHTML = `
+    <div><b>${made - thrown} of ${made}</b><span>clips used${thrown ? ". The rest are listed under “Where it broke”, below" : ""}</span><span class="meter"><i style="--p:${made ? (made - thrown) / made * 100 : 0}%"></i></span></div>
+    <div><b>${errors}</b><span>visual errors the judge listed across the ${all.length} clips shown</span></div>
+    <div><b>${tries.length}</b><span>${tries.length === 1 ? "try" : "tries"} at rearranging the room${failed ? `; ${failed} failed our check` : ""}</span></div>`;
+  renderPlain(made, redone);
+  $("fixSum").textContent = tries.length ? `${tries.length} ${tries.length === 1 ? "try" : "tries"}, simulated by the world model` : "";
+  seeds.onclick = e => { const b = e.target.closest(".run"); if (b) { seedIndex = +b.dataset.i; show(); } };
+
+  const rules = run.analysis.arrangement || [];
+  $("arrange").hidden = !rules.length;
+  $("arrangeList").innerHTML = rules.map(r => `<li>${esc(r)}</li>`).join("");
+  const hz = run.analysis.hazards;
+  $("hazards").innerHTML = hz.map((z, i) => `
+    <li data-i="${i}">
+      <div>
+        <strong>${esc(z.item)}<span class="tag">${esc(z.effort)}</span></strong>
+        <span class="why">${esc(z.why)}</span>
+        <div class="keep"><b>${z.stays_put ? "It stays" : "Where it goes"}</b><span>${esc(z.where_to_keep || z.fix)}</span></div>
+        ${z.where_to_keep ? `<div class="keep"><b>${"stays_put" in z ? "Fix it there" : "Or secure it"}</b><span>${esc(z.fix)}</span></div>` : ""}
+        <label class="tick"><input type="checkbox" data-i="${i}"> Done</label>
+      </div>
+    </li>`).join("");
+  // The marked-up photo: a numbered pin on each hazard and a dashed arrow to where it should go.
+  $("planImg").src = run.start;
+  $("pins").innerHTML = pinMarkup(hz);
+  const light = i => { document.querySelectorAll("#hazards li, #pins .pin").forEach(el => el.classList.toggle("on", el.dataset.i === String(i))); };
+  $("hazards").onmouseover = e => { const li = e.target.closest("li"); if (li) light(li.dataset.i); };
+  $("hazards").onmouseleave = () => light(-1);
+
+  // The checklist: ticks are remembered on this device.
+  const key = `ten-seconds:done:${run.name}`;
+  let done = []; try { done = JSON.parse(localStorage.getItem(key)) || []; } catch (e) {}
+  const paint = () => {
+    document.querySelectorAll("#hazards li, #pins .pin").forEach(el => el.classList.toggle("ticked", done.includes(+el.dataset.i)));
+    document.querySelectorAll("#hazards input").forEach(box => box.checked = done.includes(+box.dataset.i));
+    $("progressText").textContent = `${done.length} of ${hz.length} done`;
+    $("progressBar").style.setProperty("--p", `${hz.length ? done.length / hz.length * 100 : 0}%`);
+    $("allDone").hidden = !hz.length || done.length < hz.length;
+    const left = hz.length - done.length;
+    $("moveCount").innerHTML = left ? `${left}<span class="long">&nbsp;left</span>` : "\u2713"; $("moveCount").classList.toggle("clear", !left);
+    $("moveCount").title = left ? `${left} still to move` : "All moved";
+  };
+  $("hazards").onchange = e => {
+    const i = +e.target.dataset.i;
+    done = e.target.checked ? [...new Set([...done, i])] : done.filter(d => d !== i);
+    try { localStorage.setItem(key, JSON.stringify(done)); } catch (err) {}
+    paint();
+  };
+  paint();
+  $("emberPrompt").textContent = eventPrompt();
+  show();
+  showFix();
+  loadBroke(name);
+}
+
+function showFix() {
+  const attempts = run.fix_attempts || [];
+  $("fixSection").hidden = !attempts.length;
+  if (!attempts.length) return;
+  const used = (run.fix_used && attempts.find(a => a.seed === run.fix_used.seed))
+    || attempts.find(a => a.check && a.check.usable)
+    || (run.fixed_start ? attempts[attempts.length - 1] : null);
+  const shown = used || attempts[attempts.length - 1];
+  $("vFix").src = shown.video;
+  const c = shown.check;
+  const line = (label, value) => `<li><span>${label}</span><span class="${c ? (value ? "pass" : "fail") : "wait"}">${c ? (value ? "Pass" : "Fail") : "Waiting"}</span></li>`;
+  const rejected = attempts.filter(a => a !== used && a.check && !a.check.usable).length;
+  $("fixCard").innerHTML = `
+    <h4>${!used ? "No tidy-up clip passed the check" : !c ? "Not checked yet" : c.usable ? "Checked before use" : "Used, with some things left in place"}</h4>
+    <dl>
+      <dt>Seed</dt><dd>${shown.seed}</dd>
+      <dt>Length</dt><dd>${shown.seconds} s, generated in ${shown.wall_seconds} s</dd>
+      <dt>Attempts</dt><dd>${attempts.length}${rejected ? `, ${rejected} rejected by the check` : ""}</dd>
+      ${run.fix_note ? `<dt>Note</dt><dd>${esc(run.fix_note)}</dd>` : ""}
+    </dl>
+    <ul class="checks">
+      ${line(copy().fixChecks[0], c && c.hazard_removed)}
+      ${line(copy().fixChecks[1], c && c.same_house)}
+      ${line(copy().fixChecks[2], c && c.scene_clear)}
+    </ul>
+    ${used && c && !c.usable && (c.changes_missing || []).length ? `<p class="note">Left in place: ${esc(c.changes_missing.join("; "))}. No try did everything, so the one that did the most was used.</p>` : ""}
+    ${c ? `<p class="note">Checker's note: ${esc(c.notes)}</p>` : ""}
+    <details><summary>The instruction given to the world model</summary><pre>${esc(run.analysis.fix_prompt)}</pre></details>`;
+}
+
+async function loadBroke(name) {
+  let rows = [];
+  try {
+    const text = await (await fetch(`results/failures.jsonl?t=${Date.now()}`)).text();
+    rows = text.split("\n").filter(Boolean).map(l => JSON.parse(l)).filter(r => r.run === name && r.kind !== "judge");
+  } catch (e) {}
+  // Clips the judge left out come from the room's own result, so this list always matches the numbers above.
+  if (run && run.name === name) {
+    const which = (label, i) => levelOf(run, i) ? `${levelOf(run, i)} magnitude, ${label}` : label;
+    const left = (label, sims) => (sims || []).flatMap((s, i) => !s ? [] : ((s.discarded || []).map(d => (
+        { kind: "judge", label: which(label, i) + " (made again)", seed: d.seed, notes: d.reason }))).concat(s.verdict && !s.verdict.usable
+      ? [{ kind: "judge", label: which(label, i), seed: s.seed, notes: s.verdict.uncounted_reason || s.verdict.notes || "" }] : []));
+    rows = left("the room as it is", run.before).concat(left("after moving things", run.after), rows);
+  }
+  const kinds = { rewrite: "Prompt rewrite", judge: "Clip not counted", fix: "Rearranging failed" };
+  $("brokeSum").textContent = rows.length ? `${rows.length} ${rows.length === 1 ? "entry" : "entries"}` : "nothing so far";
+  $("broke").outerHTML = rows.length
+    ? `<ul class="broke" id="broke">${rows.map(r => `<li><span class="kind">${kinds[r.kind] || r.kind}</span><span>${esc(r.label)}, seed ${r.seed}</span><span>${esc(r.notes)}</span></li>`).join("")}</ul>`
+    : `<p class="empty" id="broke">Nothing has been rejected for this room so far.</p>`;
+}
+
+// ---------- synced playback ----------
+function both(fn) { [vB, vA].forEach(v => { if (v.getAttribute("src")) fn(v); }); }
+$("play").onclick = () => {
+  if (vB.paused) {
+    if (vB.ended || vB.currentTime >= vB.duration - 0.05) both(v => v.currentTime = 0);
+    both(v => v.play()); $("play").textContent = "Pause";
+  } else { both(v => v.pause()); $("play").textContent = "Play"; }
+};
+$("scrub").oninput = e => { playhead(+e.target.value); both(v => { v.pause(); v.currentTime = +e.target.value; }); $("play").textContent = "Play"; $("clock").textContent = (+e.target.value).toFixed(1) + " s"; };
+const playhead = t => { $("traceNow").style.left = `calc(${Math.min(100, (t / ((run && run.seconds) || 20)) * 100)}% - 1px)`; };
+vB.addEventListener("seeked", () => playhead(vB.currentTime));
+vB.ontimeupdate = () => { playhead(vB.currentTime); $("scrub").value = vB.currentTime; $("clock").textContent = vB.currentTime.toFixed(1) + " s"; if (!vA.paused && Math.abs(vA.currentTime - vB.currentTime) > 0.15) vA.currentTime = vB.currentTime; };
+let played = false;
+const reflect = () => {
+  const on = !vB.paused && !vB.ended;
+  $("play").textContent = on ? "Pause" : "Play";
+  $("bigPlay").hidden = on;
+  $("bigPlay").textContent = played && (vB.ended || vB.currentTime >= vB.duration - 0.05) ? "Watch it again" : "Play the quake";
+};
+["play", "pause", "ended", "emptied"].forEach(t => vB.addEventListener(t, reflect));
+vB.addEventListener("play", () => { played = true; });
+vB.addEventListener("emptied", () => { played = false; });
+$("bigPlay").onclick = vB.onclick = vA.onclick = () => $("play").click();
+// Start the quake by itself when a result opens, unless the visitor has asked for less motion.
+function autoplay() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || $("viewRoom").hidden || $("panelWatch").hidden) return;
+  const go = () => { if (vB.paused && !$("viewRoom").hidden && !$("panelWatch").hidden) { both(v => v.currentTime = 0); both(v => v.play().catch(() => {})); } };
+  if (vB.readyState >= 3) go(); else vB.addEventListener("canplay", go, { once: true });
+}
+
+// ---------- the app: three screens ----------
+let RUNS = [], canUpload = false, pollTimer = null, homeTimer = null, watching = null;
+const PREVIEWS = {};
+const HOME_FOOTER = "This is a preparedness simulation, not a structural or safety assessment. A simulated run is one plausible outcome, not a prediction. World model: FastPAN2 by IFM, run on Reactor.";
+const heroB = $("heroB"), heroA = $("heroA");
+const calmMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const heroPair = fn => [heroB, heroA].forEach(v => { if (v.getAttribute("src")) fn(v); });
+const heroPlay = () => heroPair(v => v.play().catch(() => {}));
+// The home page carousel: each slide is one example quake, before and after, played together.
+let slides = [], slideAt = 0, heroHold = false, heroTimer = 0;
+const demoPair = $("demoPair");
+function heroSegs(done) {
+  document.querySelectorAll("#heroSegs .seg").forEach((b, n) => {
+    b.classList.toggle("now", n === slideAt);
+    b.firstChild.firstChild.style.width = n < slideAt ? "100%" : n === slideAt ? `${done * 100}%` : "0";
+  });
+}
+function showSlide(n) {
+  if (!slides.length) return;
+  slideAt = (n + slides.length) % slides.length;
+  const s = slides[slideAt];
+  clearTimeout(heroTimer);
+  demoPair.classList.add("swap"); demoPair.classList.remove("done");
+  heroPair(v => v.pause());
+  heroTimer = setTimeout(() => {
+    for (const [video, sim, out] of [[heroB, s.before, $("heroOutB")], [heroA, s.after, $("heroOutA")]]) {
+      video.poster = sim.frames[0].path; video.src = sim.video;
+      const v = sim.verdict, kind = !v || !v.usable ? "rej" : v.struck_zone ? "fire" : "safe";
+      out.className = "outl " + kind;
+      out.textContent = { fire: "Something heavy hit the bed", safe: "The bed stayed clear", rej: "Not counted" }[kind];
+    }
+    $("heroTitle").textContent = `${s.run.title || s.run.name}, ${s.letter}`;
+    $("heroCap").textContent = "The same simulated earthquake, before and after moving things. AI-generated video, not a prediction.";
+    $("heroOpen").href = `#room/${s.run.name}`;
+    $("heroNow").style.left = "0%"; heroSegs(0);
+    demoPair.classList.remove("swap");
+    if (!calmMotion && !heroHold && !$("viewHome").hidden) heroPlay();
+  }, 230);
+}
+heroB.ontimeupdate = () => {
+  const done = Math.min(1, heroB.currentTime / (heroB.duration || 10));
+  $("heroNow").style.left = `${done * 100}%`; heroSegs(done);
+  demoPair.classList.toggle("done", heroB.currentTime >= 7.5);
+  if (!heroA.paused && Math.abs(heroA.currentTime - heroB.currentTime) > 0.2) heroA.currentTime = heroB.currentTime;
+};
+heroB.onended = () => { clearTimeout(heroTimer); heroTimer = setTimeout(() => { if (!$("viewHome").hidden && !heroHold) showSlide(slideAt + 1); }, 1900); };
+heroB.onplay = heroB.onpause = () => { if (!demoPair.classList.contains("swap")) $("heroToggle").textContent = heroB.paused && !heroB.ended ? "Play" : "Pause"; };
+const heroToggle = () => {
+  if (heroB.paused) { heroHold = false; if (heroB.ended) showSlide(slideAt + 1); else heroPlay(); }
+  else { heroHold = true; heroPair(v => v.pause()); }
+};
+demoPair.onclick = $("heroToggle").onclick = heroToggle;
+$("heroPrev").onclick = () => { heroHold = false; showSlide(slideAt - 1); };
+$("heroNext").onclick = () => { heroHold = false; showSlide(slideAt + 1); };
+$("heroSegs").onclick = e => { const b = e.target.closest(".seg"); if (b) { heroHold = false; showSlide(+b.dataset.n); } };
+let swipeX = null;
+demoPair.addEventListener("touchstart", e => { swipeX = e.touches[0].clientX; }, { passive: true });
+demoPair.addEventListener("touchend", e => {
+  const dx = e.changedTouches[0].clientX - swipeX; swipeX = null;
+  if (Math.abs(dx) > 50) { heroHold = false; showSlide(slideAt + (dx < 0 ? 1 : -1)); }
+}, { passive: true });
+try { localStorage.removeItem("ten-seconds:theme"); } catch (e) {}   // left over from choosing colours
+
+// The moving strip, and things that come alive as they scroll into view.
+const FALLS = ["Bookcases", "Wall mirrors", "Televisions", "Floor lamps", "Picture frames", "Wall shelves", "Suitcases on the wardrobe", "Speakers", "Glass jars", "Hanging plants"];
+$("belt").innerHTML = FALLS.map(f => `<span>${f}<svg viewBox="0 0 34 14"><path d="M1 7h6l3-6 4 12 4-12 4 12 3-6h8"/></svg></span>`).join("").repeat(2);
+function countUp(el) {
+  const to = +el.dataset.count, t0 = performance.now();
+  const step = t => { const k = Math.min(1, (t - t0) / 1100); el.textContent = Math.round(to * (1 - (1 - k) ** 3)) + "%"; if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+if ("IntersectionObserver" in window && !calmMotion) {
+  const seen = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    seen.unobserve(e.target);
+    if (e.target.dataset.count) countUp(e.target); else e.target.classList.remove("pre");
+  }), { threshold: 0.3 });
+  document.querySelectorAll("[data-count]").forEach(el => { el.textContent = "0%"; seen.observe(el); });
+  $("story").classList.add("pre"); seen.observe($("story"));
+}
+document.querySelectorAll("[data-scroll]").forEach(b => b.onclick = () => $(b.dataset.scroll).scrollIntoView({ block: "start" }));
+
+let toTop = false;   // set by the step buttons, so the next step starts from the top
+function showView(id) {
+  const changed = $(id).hidden;
+  document.body.classList.toggle("is-home", id === "viewHome");
+  for (const v of ["viewHome", "viewWork", "viewRoom"]) $(v).hidden = v !== id;
+  if (changed) { toTop = false; window.scrollTo({ top: 0, behavior: "instant" }); }
+  both(v => v.pause()); $("play").textContent = "Play";
+  markNav();
+  clearTimeout(homeTimer);
+  if (id === "viewHome") checkRunning();
+  if (id !== "viewRoom") { openRoom.shown = null; document.title = "Ten Seconds"; $("footer").textContent = HOME_FOOTER; }
+  document.querySelectorAll(".homeonly").forEach(el => { if (id !== "viewHome") el.hidden = true; else if (!el.classList.contains("ctaUp")) el.hidden = false; });
+  if (id === "viewHome" && !calmMotion && !heroHold) { if (heroB.ended) showSlide(slideAt + 1); else heroPlay(); } else { clearTimeout(heroTimer); heroPair(v => v.pause()); }
+  clearTimeout(pollTimer);
+}
+
+async function loadRuns() {
+  let names = [];
+  try { names = await (await fetch(`results/index.json?t=${Date.now()}`)).json(); } catch (e) {}
+  RUNS = (await Promise.all(names.map(async n => {
+    try { return await (await fetch(`results/${n}/run.json?t=${Date.now()}`)).json(); } catch (e) { return null; }
+  }))).filter(Boolean);
+}
+
+const isMine = r => r.source_note === "a photo uploaded to this app";
+// The runs a person sees: the ones where the judge could score both videos. Clips it left out
+// are not shown as runs; "Where it broke", in step 3, lists every one with its reason.
+// A room is shaken three times: a low, a medium and a high quake. Each has a name, a plain
+// description, and how tall its line is drawn on the seismograph.
+const LEVEL = { low: ["Low magnitude", "light shaking", 0.2], medium: ["Medium magnitude", "moderate shaking", 0.55], high: ["High magnitude", "violent shaking", 1] };
+const levelOf = (r, i) => (r.levels || [])[i];
+const runName = (r, i) => levelOf(r, i) ? `${LEVEL[levelOf(r, i)][0]} quake` : `Run ${runLabel(r, i)}`;
+function shownRuns(r) {
+  if (r.levels) return r.levels.map((lv, i) => i);              // all three strengths, always
+  const ok = s => s && s.verdict && s.verdict.usable;
+  const idx = (r.seeds || []).map((s, i) => i), b = r.before || [], a = r.after;
+  if (!b.some(s => s && s.verdict)) return idx;                 // not scored yet: show them all
+  const both = idx.filter(i => ok(b[i]) && (!a || ok(a[i])));
+  if (both.length) return both;
+  const one = idx.filter(i => ok(b[i]));
+  return one.length ? one : idx;
+}
+function runLabel(r, i) { const n = shownRuns(r).indexOf(i); return n < 0 ? String.fromCharCode(65 + i) : String(n + 1); }
+function tallyLine(r) {
+  const ok = s => s && s.verdict && s.verdict.usable, shown = shownRuns(r);
+  const tally = sims => { const got = shown.map(i => (sims || [])[i]).filter(ok); return got.length ? [got.filter(s => s.verdict.struck_zone).length, got.length] : null; };
+  const b = tally(r.before), a = tally(r.after);
+  if (!b) return "Not scored yet";
+  const unit = r.levels ? "magnitudes" : b[1] === 1 ? "run" : "runs";
+  return `Something heavy hit the bed in ${b[0]} of ${b[1]} ${unit}` + (a ? `, then ${a[0]} of ${a[1]} after moving things.` : ".");
+}
+
+function buildHome() {
+  const feat = RUNS.find(r => r.featured) || RUNS[RUNS.length - 1];
+  const mine = RUNS.filter(isMine).reverse(), examples = RUNS.filter(r => !isMine(r));
+  // My rooms: every photo added on this computer, newest first, with its saved result.
+  const when = r => { const d = new Date(String(r.created || "").replace(" ", "T")); return isNaN(d) ? "" : d.toLocaleString(undefined, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }); };
+  $("mineCount").hidden = !mine.length; $("mineCount").textContent = mine.length;
+  $("mineList").innerHTML = mine.length ? mine.map(r => `
+    <a class="minerow" href="#room/${esc(r.name)}"><img src="${esc(r.start)}" alt="">
+      <span><strong>${esc(r.title || r.name)}</strong><small>${when(r) ? "Added " + esc(when(r)) : ""}</small><span>${esc(r.after ? tallyLine(r) : "Only the room as it is was simulated.")}</span></span></a>`).join("")
+    : `<p class="empty">Nothing saved yet. Add a photo, and it appears here when its simulation finishes.</p>`;
+  roomSwitch();
+  $("roomsHead").textContent = "Open an example";
+  $("roomsSub").textContent = "Generated rooms that have already been through it." + (mine.length ? " Rooms you added are under My rooms, in the bar at the top." : "");
+  $("rooms").innerHTML = examples.map(r => `
+    <a class="room" href="#room/${esc(r.name)}"><img src="${esc(r.start)}" alt="">
+      <strong>${esc(r.title || r.name)}<em>${isMine(r) ? "Your room" : "Example"}</em></strong>
+      <span>${esc(tallyLine(r))}</span></a>`).join("");
+  $("heroSvg").innerHTML = tracePoly(10, true);
+  if (!feat) return;
+  // The landing page's demonstration: one run of the example, before and after, played together.
+  const counted = s => s && s.verdict && s.verdict.usable;
+  const idx = feat.seeds.map((s, i) => i);
+  const before = feat.before || [], after = feat.after || [];
+  const pick = idx.find(i => counted(before[i]) && before[i].verdict.struck_zone && counted(after[i]) && !after[i].verdict.struck_zone)
+    ?? idx.find(i => counted(before[i]) && counted(after[i])) ?? 0;
+  const hit = before[pick], calm = after[pick];
+  // Slides: every pair of clips, from the example rooms, where both the before and the after were counted.
+  const pairs = [];
+  for (const r of (examples.length ? examples : RUNS)) {
+    (r.seeds || []).forEach((s, i) => {
+      const b = (r.before || [])[i], a = (r.after || [])[i];
+      if (!b || !a || !counted(b) || !counted(a)) return;
+      const fixed = b.verdict.struck_zone && !a.verdict.struck_zone;
+      pairs.push({ run: r, before: b, after: a, letter: runName(r, i).toLowerCase(), rank: (fixed ? 0 : 2) + (r === feat ? 0 : 1) - (r.levels ? i * 0.01 : 0) });   // of a room's quakes, show the strongest
+    });
+  }
+  if (!pairs.length && hit && calm) pairs.push({ run: feat, before: hit, after: calm, letter: runName(feat, pick).toLowerCase(), rank: 0 });
+  pairs.sort((x, y) => x.rank - y.rank);
+  // One slide per room: its best run, where the fix cleared the bed if there is one.
+  const seen = new Set(), next = pairs.filter(s => !seen.has(s.run.name) && seen.add(s.run.name)).slice(0, 6), sig = next.map(s => s.run.name + s.letter).join();
+  if (sig !== buildHome.sig) {
+    buildHome.sig = sig; slides = next;
+    $("heroSegs").innerHTML = slides.map((s, n) => `<button class="seg" data-n="${n}" aria-label="Example ${n + 1} of ${slides.length}"><span><i></i></span></button>`).join("");
+    for (const id of ["heroPrev", "heroNext", "heroSegs"]) $(id).style.visibility = slides.length > 1 ? "" : "hidden";
+    showSlide(0);
+  }
+  const frame = s => s ? s.frames[Math.min(5, s.frames.length - 1)].path : "";
+  const steps = [
+    [feat.start, "You add a photo", "From the doorway, phone sideways, lights on, nobody in the picture."],
+    [frame(hit), "We shake the room", "Three quakes: low, medium and high magnitude."],
+    [feat.fixed_start, "We rearrange it", "Heavy things moved low and away from the bed."],
+    [frame(calm), "We shake it again", "The same three quakes, so you can compare."],
+  ];
+  $("story").innerHTML = steps.map(([src, head, sub]) => `<li><img ${src ? `src="${esc(src)}"` : ""} alt=""><strong>${head}</strong><span>${sub}</span></li>`).join("");
+}
+
+// While a room is being simulated, the home screen offers a way back to its progress instead of a second upload.
+async function checkRunning() {
+  clearTimeout(homeTimer);
+  if ($("viewHome").hidden) return;
+  let live = [];
+  try { live = (await (await fetch("api/ping")).json()).running || []; } catch (e) {}
+  if (watching && !live.includes(watching)) {
+    await loadRuns(); buildHome();
+    const finished = RUNS.some(r => r.name === watching);
+    $("ready").hidden = !finished; $("ready").href = `#room/${watching}`;
+    watching = null;
+  }
+  if (live.length) { watching = live[0]; $("ready").hidden = true; }
+  $("liveRun").hidden = !live.length; $("liveRun").href = `#work/${live[0] || ""}`;
+  $("drop").hidden = !canUpload || live.length > 0;
+  document.querySelectorAll(".ctaUp").forEach(el => el.hidden = !canUpload || live.length > 0 || (el.classList.contains("homeonly") && $("viewHome").hidden));
+  if (live.length) homeTimer = setTimeout(checkRunning, 4000);
+}
+
+// ---------- adding a photo ----------
+const dropErr = text => { $("dropErr").hidden = !text; $("dropErr").textContent = text; if (text && $("viewHome").hidden) goHome(); };
+async function upload(file) {
+  dropErr("");
+  if (!file) return;
+  if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return dropErr("That file is not a JPEG or PNG photo. Choose a photo of your room.");
+  if (file.size > 15 * 1024 * 1024) return dropErr("That photo is larger than 15 MB. Choose a smaller one.");
+  $("drop").classList.add("busy");
+  try {
+    const res = await fetch("api/upload", { method: "POST", headers: { "X-Ten-Seconds": "upload", "Content-Type": file.type }, body: file });
+    const data = await res.json();
+    if (res.status === 409 && data.name) { location.hash = `work/${data.name}`; return; }
+    if (!res.ok) return dropErr(data.error || "The photo could not be added. Try again.");
+    PREVIEWS[data.name] = URL.createObjectURL(file);
+    location.hash = `work/${data.name}`;
+  } catch (e) {
+    dropErr("The app is not responding. Check that it is still running, then try again.");
+  } finally { $("drop").classList.remove("busy"); $("file").value = ""; }
+}
+$("file").onchange = e => upload(e.target.files[0]);
+const drop = $("drop");
+["dragenter", "dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => upload(e.dataTransfer.files[0]));
+["dragover", "drop"].forEach(t => window.addEventListener(t, e => e.preventDefault()));  // a missed drop must not replace the page
+
+// ---------- progress ----------
+const STEPS = [
+  ["Reading your photo", "Finding what could fall, and where you would be."],
+  ["Shaking the room as it is", "Three earthquakes: low, medium and high magnitude."],
+  ["Moving things to safer spots", "The same room, rearranged the way the advice says."],
+  ["Shaking the rearranged room", "The same three earthquakes again."],
+];
+function renderSteps(s) {
+  const live = s.state === "running";
+  $("steps").innerHTML = STEPS.map(([head, sub], i) => {
+    const n = i + 1, cls = s.state === "done" || n < s.step ? "done" : n === s.step ? "now" : "";
+    let extra = "";
+    if (cls === "now" && live) {
+      const counted = n === 2 || n === 4;
+      const note = counted ? `${Math.min(s.ready, 3)} of 3 clips ready` : n === 3 && s.attempts > 1 ? `Attempt ${s.attempts}. The first did not pass our check.` : "";
+      extra = `${note ? `<span>${note}</span>` : ""}<span class="bar ${counted ? "" : "any"}"><i style="--p:${counted ? Math.min(s.ready, 3) / 3 * 100 : 0}%"></i></span>`;
+    }
+    return `<li class="${cls}"><strong>${head}</strong><span>${sub}</span>${extra}</li>`;
+  }).join("");
+  const m = Math.floor((s.elapsed || 0) / 60), sec = (s.elapsed || 0) % 60;
+  $("workSub").textContent = live ? `${m ? m + " min " : ""}${sec} s so far. It usually takes about six minutes. Keep this page open.` : "";
+}
+async function poll(name) {
+  if (location.hash !== `#work/${name}`) return;
+  let s;
+  try { s = await (await fetch(`api/status?name=${encodeURIComponent(name)}`)).json(); } catch (e) { s = { state: "unknown", step: 1 }; }
+  if (location.hash !== `#work/${name}`) return;
+  renderSteps(s);
+  if (s.state === "done") { await loadRuns(); buildHome(); location.replace(`#room/${name}`); return; }
+  if (s.state !== "running") {
+    $("workHead").textContent = "This room was not finished";
+    $("workErr").hidden = false;
+    $("workErr").textContent = s.error || "The app was restarted, or stopped responding, while this room was being simulated.";
+    $("workBack").hidden = false;
+    $("workPartial").hidden = !s.partial; $("workPartial").href = `#room/${name}`;
+    return;
+  }
+  pollTimer = setTimeout(() => poll(name), 3000);
+}
+function openWork(name) {
+  showView("viewWork");
+  $("workHead").textContent = "Simulating your room";
+  $("workErr").hidden = true; $("workBack").hidden = true; $("workPartial").hidden = true;
+  const img = $("workImg");
+  img.onerror = () => setTimeout(() => { if (!PREVIEWS[name]) img.src = `results/${name}/start.png?t=${Date.now()}`; }, 2000);
+  img.src = PREVIEWS[name] || `results/${name}/start.png?t=${Date.now()}`;
+  renderSteps({ state: "running", step: 1, ready: 0, elapsed: 0 });
+  poll(name);
+}
+
+// ---------- the result, in tabs ----------
+const TABS = { watch: "panelWatch", move: "panelMove", trust: "panelTrust" };
+function setTab(tab) {
+  if (!TABS[tab]) tab = "watch";
+  for (const [t, panel] of Object.entries(TABS)) { $(panel).hidden = t !== tab; $("tab-" + t).setAttribute("aria-selected", t === tab); $("tab-" + t).tabIndex = t === tab ? 0 : -1; }
+  if (tab !== "watch") { both(v => v.pause()); $("play").textContent = "Play"; }
+  if (toTop) { toTop = false; window.scrollTo({ top: 0, behavior: "instant" }); }
+}
+document.querySelector(".tabs").onclick = e => { const b = e.target.closest("button"); if (b && run) location.hash = `room/${run.name}/${b.dataset.tab}`; };
+document.querySelector(".tabs").onkeydown = e => {
+  const order = Object.keys(TABS), i = order.indexOf(document.activeElement.dataset.tab);
+  if (i < 0 || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+  const next = order[(i + (e.key === "ArrowRight" ? 1 : order.length - 1)) % order.length];
+  $("tab-" + next).focus(); location.hash = `room/${run.name}/${next}`;
+};
+$("print").onclick = () => window.print();
+// Moving between steps starts the next one from the top.
+document.querySelectorAll(".next a").forEach(a => a.addEventListener("click", () => { toTop = true; }));
+
+// The guide, from any screen.
+const help = $("help");
+$("navHome").onclick = $("brand").onclick = e => { e.preventDefault(); goHome(); };
+$("navRooms").onclick = () => goHome("examples");
+$("navAdd").onclick = () => { if (canUpload && !$("drop").hidden) $("file").click(); else goHome(); };
+const minePanel = $("mine");
+$("navMine").onclick = async () => { both(v => v.pause()); minePanel.showModal(); await loadRuns(); buildHome(); };
+minePanel.onclick = e => { if (e.target === minePanel || e.target.closest("[data-close], .minerow")) minePanel.close(); };
+$("mineAdd").onclick = () => { minePanel.close(); $("navAdd").click(); };
+$("helpBtn").onclick = () => { both(v => v.pause()); help.showModal(); };
+help.onclick = e => { if (e.target === help || e.target.closest("[data-close]")) help.close(); };
+
+async function openRoom(name, tab) {
+  if (!run || run.name !== name) {
+    try { await load(name); } catch (e) { location.replace("#"); return; }
+  }
+  showView("viewRoom");
+  $("footer").innerHTML = `${copy().footer} A simulated run is one plausible outcome, not a prediction. Starting picture: ${esc(run.source_note)}. World model: FastPAN2 by IFM, run on Reactor. Judge: ${esc(run.judge_model)}. Created ${esc(run.created)}.`;
+  document.title = "Ten Seconds: " + (run.title || run.name);
+  const moving = tab && tab !== (openRoom.last || "watch");
+  setTab(tab); const fresh = openRoom.shown !== run.name; openRoom.shown = run.name; openRoom.last = tab || "watch";
+  if (fresh && (!tab || tab === "watch")) autoplay();
+  if (moving) document.querySelector(".tabs").scrollIntoView({ block: "start" }); else scrollTo(0, 0);
+}
+
+function route() {
+  const [kind, name, tab] = decodeURIComponent(location.hash.slice(1)).split("/");
+  if (kind === "room" && /^[a-z0-9-]+$/.test(name || "")) return openRoom(name, tab);
+  if (kind === "work" && /^[a-z0-9-]+$/.test(name || "")) return openWork(name);
+  const came = $("viewHome").hidden, to = pendingScroll; pendingScroll = null;
+  showView("viewHome");
+  if (to) $(to).scrollIntoView({ block: "start", behavior: came ? "instant" : "smooth" }); else scrollTo(0, 0);
+}
+// The top bar: the same four places from every page.
+let pendingScroll = null;
+function goHome(section) {
+  pendingScroll = section || null;
+  if ($("viewHome").hidden) location.hash = ""; else route();
+}
+function markNav() {
+  const here = (el, on) => on ? $(el).setAttribute("aria-current", "page") : $(el).removeAttribute("aria-current");
+  const inRoom = !$("viewRoom").hidden && run, own = inRoom && isMine(run);
+  here("navHome", !$("viewHome").hidden); here("navRooms", inRoom && !own); here("navMine", own);
+}
+function roomSwitch() {
+  markNav();
+  // Switch between rooms of the same kind: your rooms, or the examples.
+  const own = run && isMine(run), list = (own ? RUNS.filter(isMine).reverse() : RUNS.filter(r => !isMine(r))).slice(0, 6);
+  $("roomSwitch").innerHTML = run && list.length > 1 ? `<span>${own ? "My rooms" : "Examples"}</span>` + list.map(r =>
+    `<a href="#room/${esc(r.name)}"${r.name === run.name ? ' aria-current="page"' : ""}>${esc(r.title || r.name)}</a>`).join("") : "";
+}
+window.addEventListener("hashchange", route);
+
+(async () => {
+  await loadRuns(); buildHome();
+  try { canUpload = !!(await (await fetch("api/ping")).json()).upload; } catch (e) {}
+  $("noUpload").hidden = canUpload;
+  route();
+})();
+</script>
+</body>
+</html>
