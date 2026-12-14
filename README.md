@@ -1,6 +1,6 @@
 # Brace
 
-See what an earthquake does to your own room, and how to arrange it so less lands on your bed.
+**Brace before impact.** See what an earthquake does to your own room, and how to arrange it so less lands on your bed.
 
 You add one photo. Brace simulates a low, a medium and a high magnitude quake in that room, tells you what to move or fasten, then runs the same quakes on the rearranged room so you can watch the difference.
 

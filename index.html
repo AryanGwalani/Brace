@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Brace: see what falls before it does</title>
+<title>Brace before impact</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
@@ -676,9 +676,9 @@
   <!-- Screen 1: add a photo, or open an example -->
   <main id="viewHome">
     <div class="hero">
-      <h2 class="mega">See what falls before it does.</h2>
+      <h2 class="mega">Brace before impact.</h2>
       <div class="herorow">
-        <p class="lede">Add one photo of your room. Brace shakes it in a simulated earthquake, shows what would land on your bed, tells you what to move and where to keep it, then shakes the rearranged room so you can see the difference.</p>
+        <p class="lede"><strong>See what falls before it does.</strong> Add one photo of your room. Brace shakes it in a simulated earthquake, shows what would land on your bed, tells you what to move and where to keep it, then shakes the rearranged room so you can see the difference.</p>
         <div class="cta">
           <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <label class="drop" id="drop" hidden>
@@ -1413,7 +1413,7 @@ function showView(id) {
   markNav();
   clearTimeout(homeTimer);
   if (id === "viewHome") checkRunning();
-  if (id !== "viewRoom") { openRoom.shown = null; document.title = "Brace: see what falls before it does"; $("footer").textContent = HOME_FOOTER; }
+  if (id !== "viewRoom") { openRoom.shown = null; document.title = "Brace before impact"; $("footer").textContent = HOME_FOOTER; }
   document.querySelectorAll(".homeonly").forEach(el => { if (id !== "viewHome") el.hidden = true; else if (!el.classList.contains("ctaUp")) el.hidden = false; });
   if (id === "viewHome" && !calmMotion && !heroHold) { if (heroB.ended) showSlide(slideAt + 1); else heroPlay(); } else { clearTimeout(heroTimer); heroPair(v => v.pause()); }
   clearTimeout(pollTimer);
