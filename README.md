@@ -4,7 +4,7 @@
 
 You add one photo. Brace simulates a low, a medium and a high magnitude quake in that room, tells you what to move or fasten, then runs the same quakes on the rearranged room so you can watch the difference.
 
-Built at the IFM PAN 2 World Model Build Day (December 13, 2026) on **FastPAN2**, served by **Reactor**.
+Built by Aryan Gwalani at the IFM PAN 2 World Model Build Day (December 13, 2026) on **FastPAN2**, served by **Reactor**.
 
 ## What it looks like
 

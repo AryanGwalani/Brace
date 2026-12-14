@@ -56,9 +56,9 @@ def _record(schema, usage):
 
 
 def over_budget():
-    """True once this run's estimated spend passes its cap (TEN_SECONDS_BUDGET, in US dollars).
+    """True once this run's estimated spend passes its cap (BRACE_BUDGET, in US dollars).
     Optional extra tries stop then; the steps a result needs still run."""
-    return SPENT >= float(os.environ.get("TEN_SECONDS_BUDGET", "1.50"))
+    return SPENT >= float(os.environ.get("BRACE_BUDGET") or os.environ.get("TEN_SECONDS_BUDGET", "1.50"))
 
 
 def _ask(schema, content):
