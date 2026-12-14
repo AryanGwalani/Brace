@@ -23,6 +23,24 @@ Every risky thing is marked on your photo, with where it goes or how to fix it w
 3. **Judge.** The vision model checks every listed thing in every video (stayed, shifted or fell) and whether anything heavy landed on the bed.
 4. **Rearrange and repeat.** FastPAN2 simulates the room being rearranged, the same three quakes run again, and the result is written in plain words.
 
+## How it uses IFM PAN 2
+
+PAN 2 does all the simulating, through **FastPAN2** on Reactor's Generations API, and it is used in two different ways:
+
+- **As the earthquake.** FastPAN2 continues the photo as a 10-second video for each magnitude. The prompt only describes how hard the building shakes; PAN 2 decides what slides, tips and falls.
+- **As the person rearranging.** FastPAN2 also simulates the room being rearranged. The last frame of that video becomes the starting picture for the second round of quakes.
+
+One room is 7 or more FastPAN2 videos: three quakes, one rearranging video, three quakes again. A video the judge cannot read (the bed bends, the camera drifts) is remade with another seed.
+
+## Tech stack
+
+| Part | What does it |
+|---|---|
+| World model | IFM PAN 2 (FastPAN2), image to video, served by Reactor |
+| Vision and language | Claude Opus 5.5: reads the photo, judges every video thing by thing, writes the plain-language result |
+| Pipeline | Python (`run.py`), `ffmpeg` and Pillow for frames |
+| App | One HTML page with plain JavaScript, served by a small Python server |
+
 ## Results on three rooms
 
 Quakes (out of 3) in which something heavy hit the bed:
