@@ -48,8 +48,8 @@ Quakes (out of 3) in which something heavy hit the bed:
 | Room | As it is | After rearranging |
 |---|---|---|
 | Crowded bedroom (generated) | 2 | 0 |
-| An uploaded room photo | 2 | 1 (light books, medium quake) |
-| Tidy sample bedroom (generated) | 0 | 1 (the TV, high quake) |
+| An uploaded room photo | 2 | 0 |
+| Tidy sample bedroom (generated) | 0 | 0 |
 
 ## Run it
 
@@ -66,8 +66,8 @@ Your photo stays on your computer, except that it is sent to Reactor (for the vi
 ## Limits
 
 - **AI-made videos show what could happen, not what will.** Low, medium and high are strengths described to the video model, not measured magnitudes.
-- **One video per quake.** Chance still moves a single result, as the tidy sample bedroom shows.
-- **Straps are told, not tested.** A strap cannot be seen in a photo, so the second video is told which things are fastened. It shows what happens if they hold.
+- **One video per quake.** Chance still moves a single result, so this is a demonstration, not a measurement.
+- **Straps are told, not tested.** A strap cannot be seen in a photo, so the second video is told which things are fastened. It shows what happens if they hold. A second-round video in which a fastened thing came loose anyway is remade (this happened twice in the three rooms), and the rejected video stays on the record.
 - **Things nobody moved count the same on both sides,** so luck is not mistaken for progress.
 - Videos the judge cannot read are remade (three tries at most), and every rejected one is logged in `results/failures.jsonl`.
 

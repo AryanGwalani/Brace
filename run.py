@@ -34,6 +34,7 @@ def set_context(run):
     # and where it is after the rearranging.
     hazards = run.get("analysis", {}).get("hazards", []) if run.get("mode") == "quake" else []
     CONTEXT["fastened"] = bool(run.get("analysis", {}).get("after_note"))
+    CONTEXT["held"] = {i + 1: h["item"] for i, h in enumerate(hazards) if h.get("held_by")}
     CONTEXT["things"] = {
         "before": [f"{h['item']} ({h['location']})" for h in hazards],
         "after": [f"{h['item']} (now: {h.get('where_to_keep') or h['location']})" for h in hazards],
@@ -113,7 +114,16 @@ def judge_sim(sim):
 TRIES = 3   # videos made for one quake on one side, at most
 
 
-def simulate(label, seed, prompt, starting_frame, seconds, name, with_judge, level=None, pair=None):
+def came_loose(verdict):
+    """Things the second video was told are fastened that fell in it anyway. Such a video does not
+    show what it was asked to show (the room if the fastening holds), so it is made again."""
+    if not CONTEXT.get("fastened"):
+        return []
+    held = CONTEXT.get("held", {})
+    return [held[t["number"]] for t in verdict.get("things", []) if t["state"] == "fell" and t["number"] in held]
+
+
+def simulate(label, seed, prompt, starting_frame, seconds, name, with_judge, level=None, pair=None, earlier=()):
     """One future: generate the clip, sample frames, optionally ask the judge.
 
     With a level, the clip is made again with another seed (TRIES in all) when the judge cannot read
@@ -122,8 +132,8 @@ def simulate(label, seed, prompt, starting_frame, seconds, name, with_judge, lev
     differences. The others stay on the record under "discarded". Extra tries stop once the run's
     spending cap is reached."""
     from fivefeet import vision
-    tried = []
-    for attempt in range(TRIES if (level and with_judge) else 1):
+    tried = [(0, len(came_loose(r["verdict"])), 0, i, r, why) for i, (r, why) in enumerate(earlier)]
+    for attempt in range(len(tried), TRIES if (level and with_judge) else 1):
         this_seed = seed + 10 * attempt
         tag = f"{level}-seed{this_seed}" if level else f"seed{this_seed}"
         folder = VIDEOS / name / f"{label}-{tag}"
@@ -154,8 +164,12 @@ def simulate(label, seed, prompt, starting_frame, seconds, name, with_judge, lev
                        + "; ".join(v["carried_over"] + v["set_aside"]) + ".")
                 log(f"  {label} {level}: not moved, yet different: fell before only {v['carried_over']}, "
                     f"fell after only {v['set_aside']}")
+        loose = came_loose(v) if label == "after" and v["usable"] else []
+        if loose and not why:
+            why = "The video was told these are fastened, and they came loose in it anyway: " + "; ".join(loose) + "."
+            log(f"  {label} {level}: fastened, yet came loose: {loose}")
         differs = len(v.get("carried_over", [])) + len(v.get("set_aside", []))
-        tried.append((0 if v["usable"] else 1, differs, attempt, record, why))
+        tried.append((0 if v["usable"] else 1, len(loose), differs, attempt, record, why))
         if not why:
             break
         if attempt + 1 < TRIES and vision.over_budget():
@@ -163,12 +177,12 @@ def simulate(label, seed, prompt, starting_frame, seconds, name, with_judge, lev
             break
         if attempt + 1 < TRIES:
             log(f"  {label} {level}: trying another seed")
-    best = min(tried, key=lambda t: t[:3])
-    record = best[3]
+    best = min(tried, key=lambda t: t[:4])
+    record = best[4]
     rest = [t for t in tried if t is not best]
     if rest:
-        record["discarded"] = [{"seed": t[3]["seed"], "video": t[3]["video"],
-                                "generation_id": t[3]["generation_id"], "reason": t[4]} for t in rest]
+        record["discarded"] = [{"seed": t[4]["seed"], "video": t[4]["video"],
+                                "generation_id": t[4]["generation_id"], "reason": t[5]} for t in rest]
     return record
 
 
@@ -228,10 +242,24 @@ def finish_levels(run, start, fixed_start, recount=False):
             before = simulate("before", 42, prompts[level], ids["before"], run["seconds"], run["name"], True, level)
             aft = None
         pair = dict(context, before=before["verdict"])
+        loose = came_loose(aft["verdict"]) if readable(aft) and not aft.get("loose_checked") else []
         if aft is None:
             aft = simulate("after", 42, prompts[level] + note, ids["after"], run["seconds"], run["name"], True, level, pair)
             aft["fastened"] = bool(note)
-        elif (recount or "carried_over" not in aft["verdict"]) and readable(before):
+            loose = []
+        elif loose and len(aft.get("discarded", [])) + 1 < TRIES:
+            log(f"  {level}: fastened, yet came loose in the second video: {loose}; making it again")
+            why = "The video was told these are fastened, and they came loose in it anyway: " + "; ".join(loose) + "."
+            old = aft.pop("discarded", [])
+            aft = simulate("after", 42 + 10 * len(old), prompts[level] + note, ids["after"], run["seconds"], run["name"],
+                           True, level, pair, earlier=[(aft, why)])
+            aft["discarded"] = old + aft.get("discarded", [])
+            aft["fastened"] = True
+            loose = []
+        else:
+            loose = None
+        aft["loose_checked"] = True
+        if loose is None and (recount or "carried_over" not in aft["verdict"]) and readable(before):
             vision.reconcile(before["verdict"], aft["verdict"], pair["plan"], pair["done"], pair["missing"],
                              CONTEXT["zone"], pair["fastened"])
         return before, aft
