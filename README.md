@@ -1,8 +1,8 @@
-# Ten Seconds
+# Brace
 
 See what a strong earthquake does to your own room before it happens, and whether making it safer changes what lands on your bed.
 
-In an earthquake, much of the harm comes from what falls on you: televisions, shelves, picture glass. Ten Seconds takes a photo of a room, simulates ten seconds of strong shaking with a world model, then simulates it again after the room has been made safer, so the difference is something you can watch.
+In an earthquake, much of the harm comes from what falls on you: televisions, shelves, picture glass. Brace takes a photo of a room, simulates ten seconds of strong shaking with a world model, then simulates it again after the room has been made safer, so the difference is something you can watch.
 
 Built at the IFM PAN 2 World Model Build Day (December 13, 2026) on **FastPAN2**, served by **Reactor**.
 

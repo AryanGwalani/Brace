@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Local server for the Ten Seconds app.
+"""Local server for the Brace app.
 
 Serves the page and its videos (with byte-range support, so clips can be scrubbed),
 accepts a room photo, and starts the simulation pipeline on it.
@@ -197,5 +197,5 @@ class Handler(SimpleHTTPRequestHandler):
 if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
     server = ThreadingHTTPServer(("127.0.0.1", port), partial(Handler, directory=str(ROOT)))
-    print(f"Ten Seconds: http://localhost:{port}", flush=True)
+    print(f"Brace: http://localhost:{port}", flush=True)
     server.serve_forever()

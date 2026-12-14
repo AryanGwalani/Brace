@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ten Seconds</title>
+<title>Brace</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
@@ -663,7 +663,7 @@
 <body class="is-home">
 <div class="wrap">
   <header class="top">
-    <h1><a href="#" id="brand">Ten Seconds</a></h1>
+    <h1><a href="#" id="brand">Brace</a></h1>
     <nav class="topnav" aria-label="Main">
       <a class="navlink" href="#" id="navHome">Home</a>
       <button class="navlink" id="navRooms"><span class="wide">Example rooms</span><span class="narrow">Examples</span></button>
@@ -678,7 +678,7 @@
     <div class="hero">
       <h2 class="mega">See what would land on your bed in an earthquake.</h2>
       <div class="herorow">
-        <p class="lede">Add one photo of your room. Ten Seconds shakes it in a simulated earthquake, tells you what to move and where to keep it, then shakes the rearranged room so you can see the difference.</p>
+        <p class="lede">Add one photo of your room. Brace shakes it in a simulated earthquake, tells you what to move and where to keep it, then shakes the rearranged room so you can see the difference.</p>
         <div class="cta">
           <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <label class="drop" id="drop" hidden>
@@ -900,7 +900,7 @@
   <dialog id="help" aria-labelledby="helpTitle">
     <div class="helpbody">
       <button class="btn ghost small x" data-close>Close</button>
-      <h2 id="helpTitle">How to use Ten Seconds</h2>
+      <h2 id="helpTitle">How to use Brace</h2>
       <h3>Get a result</h3>
       <ul class="guide">
         <li><strong>Add a photo</strong><span>On the home page, press the red button and choose a photo of your room. No photo to hand? Scroll down and open an example room.</span></li>
@@ -958,7 +958,7 @@ const eventPrompt = () => (run.analysis.event_prompts || {})[levelOf(run, seedIn
 
 const COPY = {
   quake: {
-    brand: "Ten Seconds",
+    brand: "Brace",
     lede: "In an earthquake, much of the harm comes from what falls on you: televisions, shelves, picture glass. This simulates ten seconds of strong shaking in your own room, then again after you make it safer, so you can see what lands where you sleep.",
     pick: "Room", future: "Run", hit: "Something heavy hit the bed", clear: "Nothing heavy on the bed", before: "The room as it is", hazards: "What to move, and where", same: "the same five quakes",
     fixSub: "No photo editing. The world model continues the same picture as a time-lapse of someone making the room safer, and the last frame of that clip is where the right-hand simulation starts. A second model compares that frame with the original before it is used. Straps and putty cannot be seen in a photo, so the simulated fix only moves things.",
@@ -1146,7 +1146,7 @@ async function load(name) {
     seedIndex = idx.find(i => v(run.before, i) && v(run.before, i).struck_zone && v(run.after, i) && v(run.after, i).usable && !v(run.after, i).struck_zone) ?? idx[0];
   }
   const c = copy();
-  document.title = "Ten Seconds: " + (run.title || run.name);
+  document.title = "Brace: " + (run.title || run.name);
   const top = (run.levels || []).length - 1, fb = top >= 0 ? fellCount((run.before || [])[top]) : null, fa = top >= 0 && run.after ? fellCount(run.after[top]) : null;
   const total = (run.analysis.hazards || []).length;
   $("lede").textContent = (fb !== null ? `In the ${run.levels[top]} magnitude quake, ${fb} of the ${total} things on your list fell or shifted${fa !== null ? `; after moving and fixing them, ${fa} did` : ""}. ` : "")
@@ -1413,7 +1413,7 @@ function showView(id) {
   markNav();
   clearTimeout(homeTimer);
   if (id === "viewHome") checkRunning();
-  if (id !== "viewRoom") { openRoom.shown = null; document.title = "Ten Seconds"; $("footer").textContent = HOME_FOOTER; }
+  if (id !== "viewRoom") { openRoom.shown = null; document.title = "Brace"; $("footer").textContent = HOME_FOOTER; }
   document.querySelectorAll(".homeonly").forEach(el => { if (id !== "viewHome") el.hidden = true; else if (!el.classList.contains("ctaUp")) el.hidden = false; });
   if (id === "viewHome" && !calmMotion && !heroHold) { if (heroB.ended) showSlide(slideAt + 1); else heroPlay(); } else { clearTimeout(heroTimer); heroPair(v => v.pause()); }
   clearTimeout(pollTimer);
@@ -1643,7 +1643,7 @@ async function openRoom(name, tab) {
   }
   showView("viewRoom");
   $("footer").innerHTML = `${copy().footer} A simulated run is one plausible outcome, not a prediction. Starting picture: ${esc(run.source_note)}. World model: FastPAN2 by IFM, run on Reactor. Judge: ${esc(run.judge_model)}. Created ${esc(run.created)}.`;
-  document.title = "Ten Seconds: " + (run.title || run.name);
+  document.title = "Brace: " + (run.title || run.name);
   const moving = tab && tab !== (openRoom.last || "watch");
   setTab(tab); const fresh = openRoom.shown !== run.name; openRoom.shown = run.name; openRoom.last = tab || "watch";
   if (fresh && (!tab || tab === "watch")) autoplay();
